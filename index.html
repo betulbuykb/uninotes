@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UniNotes – Study materials by students, for students</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bea'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
 <meta name="description" content="UniNotes is a student marketplace for lecture notes, summaries, study guides, practice questions and permitted past exam papers.">
 <style>
 :root{
   --primary:#2f5bea; --primary-dark:#1f43c0; --primary-soft:#eaf0ff;
-  --accent:#ffb020; --text:#1c2333; --muted:#667085; --line:#e4e7ef;
-  --bg:#f6f7fb; --card:#ffffff; --ok:#12a150; --danger:#d92d20;
+  --accent:#ffb020; --text:#1c2333; --muted:#545d70; --line:#e4e7ef;
+  --bg:#f6f7fb; --card:#ffffff; --ok:#0b7a3e; --danger:#d92d20;
   --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
 }
 *{box-sizing:border-box}
@@ -53,6 +54,19 @@ button{font:inherit}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 
 /* HERO */
+.feature-course{display:flex;gap:20px;align-items:center;padding:24px;border-left:5px solid var(--primary)}
+.feature-actions{display:flex;flex-direction:column;gap:8px;min-width:190px}
+.ctabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.ctabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:600}
+.ctabs a.on{background:var(--primary);border-color:var(--primary);color:#fff;text-decoration:none}
+.term-block{margin-bottom:22px}.term-block h3{margin:0 0 10px;font-size:17px}
+.ctable{width:100%;border-collapse:collapse;font-size:14px}
+.ctable td,.ctable th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ctable th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.ctable tr.feat td{background:#fff8e6}
+.ctable .acts{white-space:nowrap;text-align:right}
+@media(max-width:760px){.feature-course{flex-direction:column;align-items:flex-start}.feature-actions{width:100%}.ctable thead{display:none}.ctable,.ctable tbody,.ctable tr,.ctable td{display:block;width:100%}.ctable tr{padding:10px 0;border-bottom:1px solid var(--line)}.ctable td{border:0;padding:2px 4px}.ctable .acts{text-align:left;padding-top:8px}.ctable .hide-sm{display:none}}
+p a,li a,.hint a,label a{text-decoration:underline}
 .hero{background:linear-gradient(135deg,#1f3fb8 0%,#2f5bea 55%,#5b7cff 100%);color:#fff;padding:64px 0 72px}
 .hero h1{font-size:44px;line-height:1.1;margin:0 0 14px;max-width:680px;letter-spacing:-.5px}
 .hero p{font-size:18px;opacity:.92;max-width:620px;margin:0 0 28px}
@@ -82,14 +96,14 @@ section.block{padding:48px 0}
 .price.free{color:var(--ok)}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--primary-soft);color:var(--primary)}
 .badge.t-lecture-notes{background:#eaf0ff;color:#2f5bea}
-.badge.t-summary{background:#e8f8ef;color:#0f8a45}
-.badge.t-study-guide{background:#fff4e0;color:#b26a00}
+.badge.t-summary{background:#e8f8ef;color:#0b6e37}
+.badge.t-study-guide{background:#fff4e0;color:#8a5200}
 .badge.t-practice-questions{background:#f3ebff;color:#7a3ee6}
 .badge.t-past-exam{background:#ffeceb;color:#c4321f}
-.badge.t-solutions{background:#e6f7fa;color:#0b7c91}
+.badge.t-solutions-explanations{background:#e6f7fa;color:#0b7c91}
 .badge.gray{background:#f0f1f5;color:var(--muted)}
-.badge.ok{background:#e8f8ef;color:#0f8a45}
-.badge.warn{background:#fff4e0;color:#b26a00}
+.badge.ok{background:#e8f8ef;color:#0b6e37}
+.badge.warn{background:#fff4e0;color:#8a5200}
 .stars{color:#f5a400;letter-spacing:1px;font-size:14px}
 .stars .off{color:#d6d9e0}
 .rating-line{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
@@ -140,7 +154,7 @@ textarea{min-height:96px;resize:vertical}
 .paper-wrap{padding:22px;background:#eef0f5}
 .paper{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:36px 38px;min-height:520px;position:relative;overflow:hidden;font-family:Georgia,"Times New Roman",serif;font-size:14px}
 .paper h2{font-family:inherit;font-size:20px;margin:0 0 4px}
-.paper .sub{color:#777;font-size:12px;margin-bottom:18px;font-family:-apple-system,Segoe UI,sans-serif}
+.paper .sub{color:#555;font-size:12px;margin-bottom:18px;font-family:-apple-system,Segoe UI,sans-serif}
 .paper p{margin:0 0 10px}
 .paper .locked{filter:blur(4px);user-select:none;color:#555}
 .paper .fade{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px}
@@ -154,6 +168,7 @@ textarea{min-height:96px;resize:vertical}
 .big-price{font-size:30px;font-weight:800;margin:6px 0 14px}
 .seller-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:16px 0;color:var(--text)}
 .seller-row:hover{background:var(--bg);text-decoration:none}
+.ai-q{padding:10px 0;border-bottom:1px solid var(--line)}.ai-q details{margin-top:6px;color:var(--muted)}.ai-q summary{cursor:pointer;color:var(--primary);font-weight:600}
 .ai-soon{margin-top:12px;padding:12px;border:1px dashed #b9c6f7;border-radius:12px;font-size:14px;color:var(--muted);background:#fafbff}
 .links-row{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
 .link-btn{background:none;border:0;color:var(--muted);cursor:pointer;padding:0;text-decoration:underline}
@@ -196,12 +211,49 @@ tr:last-child td{border-bottom:0}
 .order-line{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px dashed var(--line)}
 .order-line.total{font-weight:800;font-size:16px;border-bottom:0}
 .pay-demo{background:#f6f7fb;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;font-size:14px}
+.pay-box{background:#f6f7fb;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.pay-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px;font-size:14px}
+.pay-brand{font-weight:400;color:var(--muted);font-size:13px}
+.demo-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff8e6;border:1px dashed #f0c36b;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+input.invalid,select.invalid,textarea.invalid{border-color:var(--danger)!important;background:#fff8f7}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:720px;margin:0 auto;background:#1c2333;color:#e6e9f0;border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:center;z-index:150;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cookie .btn{flex-shrink:0}
 .notif{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .notif.unread{font-weight:600}
 .notif small{display:block;color:var(--muted);font-weight:400}
 #toast{opacity:0;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#1c2333;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:200;transition:.25s;max-width:90vw}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+.vbadge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#0b6e37;background:#e8f8ef;border-radius:20px;padding:1px 7px;vertical-align:middle}
+.act-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#shareBtn{flex-basis:100%}
+.act-row .btn{flex:1}
+.req{display:flex;gap:16px;align-items:flex-start;padding:18px;border-bottom:1px solid var(--line)}
+.req:last-child{border-bottom:0}
+.req .grow{flex:1;min-width:0}
+.req h4{margin:2px 0 4px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plan{padding:24px}
+.plan h3{margin:0 0 4px;font-size:20px}
+.plan ul{padding-left:0;list-style:none;margin:16px 0 0}
+.plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.plan li:last-child{border-bottom:0}
+.plan.featured{border:2px solid var(--primary)}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.member{padding:20px;text-align:center}
+.member .avatar{margin:0 auto 10px}
+.member h4{margin:0 0 4px}
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.diff .card{padding:22px}
+.diff .ic{font-size:28px;margin-bottom:6px}
+.diff h3{margin:0 0 6px;font-size:17px}
+.diff p{margin:0;color:var(--muted);font-size:14px}
+.mod-section{margin-bottom:28px}
+.pdf-canvas{width:100%;display:block;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff}
+.pdf-locked{position:relative;max-height:430px;overflow:hidden}
+.pdf-locked .fade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 60%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:28px}
+.pdf-locked .fade div{text-align:center}
+@media (max-width:900px){.plans,.diff{grid-template-columns:1fr}}
 footer{background:#fff;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
 footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer .flinks{display:flex;gap:16px;flex-wrap:wrap}
@@ -237,7 +289,11 @@ footer .flinks{display:flex;gap:16px;flex-wrap:wrap}
     <nav class="nav-links" id="navLinks">
       <a href="#/browse" data-nav="browse">Browse</a>
       <a href="#/upload" data-nav="upload">Sell Notes</a>
+      <a href="#/courses" data-nav="courses">Courses</a>
+      <a href="#/requests" data-nav="requests">Requests</a>
       <a href="#/library" data-nav="library">My Library</a>
+      <a href="#/premium" data-nav="premium">Premium</a>
+      <a href="#/about" data-nav="about">About</a>
     </nav>
     <div class="nav-right" id="navRight"></div>
     <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
@@ -248,10 +304,14 @@ footer .flinks{display:flex;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="container">
-    <div>© 2026 UniNotes · SPARK – Group 20</div>
+    <div>© 2026 UniNotes · SPARK – Group 20<br><span style="font-size:13px">Follow us: Instagram &amp; TikTok <b>@uninotes.site</b> (launching soon) · Contact: <b>support@uninotes.site</b></span></div>
     <div class="flinks">
-      <a href="#/browse">Browse materials</a>
+      <a href="#/about">About us</a>
+      <a href="#/partners">Ambassadors &amp; partners</a>
+      <a href="#/business">Business model</a>
       <button class="link-btn" style="text-decoration:none;color:var(--primary)" id="policyLink">Academic integrity policy</button>
+      <button class="link-btn" style="text-decoration:none;color:var(--primary)" id="privacyLink">Privacy &amp; KVKK</button>
+      <button class="link-btn" style="text-decoration:none;color:var(--primary)" id="termsLink">Terms of use</button>
       <button class="link-btn" style="text-decoration:none;color:var(--primary)" id="supportLink">Help &amp; support</button>
       <button class="link-btn" style="text-decoration:none;color:var(--primary)" id="resetLink">Reset demo data</button>
     </div>
@@ -267,14 +327,58 @@ footer .flinks{display:flex;gap:16px;flex-wrap:wrap}
    All data is kept in the browser's localStorage.
    ========================================================= */
 
-const DB_KEY = 'uninotes_db_v1';
+const DB_KEY = 'uninotes_db_v5';
 const FILE_PREFIX = 'uninotes_file_';
-const COMMISSION = 0.15;           // platform commission on each sale
+const COMMISSION = 0.15;
+const FOUNDING_SALES = 5;   // founding seller program: first 5 paid sales are commission-free
+const REFUND_DAYS = 7;      // money-back guarantee window           // platform commission on each sale
 const MAX_FILE_BYTES = 1.5 * 1024 * 1024;
 
-const TYPES = ['Lecture Notes','Summary','Study Guide','Practice Questions','Past Exam','Solutions'];
+const TYPES = ['Lecture Notes','Summary','Study Guide','Practice Questions','Past Exam','Solutions & Explanations'];
+const PERM_TYPES = ['Past Exam','Solutions & Explanations'];
 const UNIS = ['Istanbul Medipol University','Istanbul Technical University','Boğaziçi University','Marmara University','Yıldız Technical University'];
 const DEPTS = ['Industrial Engineering','Computer Engineering','Economics','Business Administration','Mathematics'];
+
+/* Real course plans of Istanbul Medipol University (source: SENS course catalogue, sens.medipol.edu.tr).
+   [code, course name, class year, semester, required?] */
+const MEDIPOL_SOURCE = 'https://sens.medipol.edu.tr/tr';
+const MEDIPOL = {
+  'Industrial Engineering': [
+    ['IND1110745','Calculus I',1,'Fall',1],['IND1110746','Physics I',1,'Fall',1],['IND1110747','Physics I Lab',1,'Fall',1],['IND1110749','Academic Communication Skills I',1,'Fall',1],['IND1116666','Pre-calculus',1,'Fall',1],['IND1113180','Introduction to Programming',1,'Fall',1],['IND1118980','Introduction to Industrial Engineering',1,'Fall',1],
+    ['IND1210751','Calculus II',1,'Spring',1],['IND1210752','Physics II',1,'Spring',1],['IND1210753','Physics II Lab',1,'Spring',1],['IND1210755','Academic Communication Skills II',1,'Spring',1],['IND1210757','General Chemistry',1,'Spring',1],['IND1212508','Advanced Programming',1,'Spring',1],['IND1213240','Introduction to Material Science',1,'Spring',1],
+    ['IND2114258','Differential Equations',2,'Fall',1],['IND2119550','Linear Algebra',2,'Fall',1],['IND2113250','Object-Oriented Programming',2,'Fall',1],['IND2133910','Manufacturing Procedures',2,'Fall',1],['IND2149080','Probability and Random Variables',2,'Fall',1],['IND2149040','Computer Aided Technical Drawing',2,'Fall',1],['IND2133960','Cost Analysis',2,'Fall',1],['IND2149090','Programming with MATLAB',2,'Fall',0],
+    ['IND2249050','Introduction to Modelling and Optimization',2,'Spring',1],['IND2249060','Stochastic Models',2,'Spring',1],['IND2249070','Applied Statistics',2,'Spring',1],['IND2218970','Discrete Mathematics',2,'Spring',0],
+    ['IND3110786','Quality Engineering',3,'Fall',1],['IND3149030','Modelling and Simulation',3,'Fall',1],['IND3149120','Production Planning and Control',3,'Fall',1],['IND3149140','Network Flows and Integer Programming',3,'Fall',1],['IND3149160','Engineering Economics',3,'Fall',1],
+    ['IND3168050','Artificial Neural Networks',3,'Fall',0],['IND3110759','Programming for Engineers',3,'Fall',0],['IND3167930','Principles of Programming Languages',3,'Fall',0],['IND3110787','Systems Analysis and Design',3,'Fall',0],['IND3115968','Introduction to Game Theory',3,'Fall',0],['IND3116681','Work Study and Ergonomics',3,'Fall',0],['IND3168130','Project Management',3,'Fall',0],['IND3117538','Advanced Manufacturing Processes',3,'Fall',0],
+    ['IND3249130','Facility Design and Planning',3,'Spring',1],['IND3233850','Data Structures',3,'Spring',0],['IND3233890','Algorithm Analysis',3,'Spring',0],['IND3210763','Web Programming',3,'Spring',0],['IND3249110','Scheduling',3,'Spring',0],['IND3249150','Advanced Operations Research',3,'Spring',0],['IND3249170','Supply Chain Management',3,'Spring',0],
+    ['IND4149190','Innovation and Entrepreneurship',4,'Fall',1],['IND4110788','Engineering Project I',4,'Fall',1],['IND4111487','Data Science',4,'Fall',0],['IND4110791','Business Process Analysis and Design',4,'Fall',0],['IND4110792','Financial Methods for Engineers',4,'Fall',0],['IND4110793','Special Topics in Operations Research',4,'Fall',0],['IND4115969','Introduction to ERP Systems',4,'Fall',0],['IND4116686','Special Topics in Industrial Engineering',4,'Fall',0],['IND4168120','Decision Analysis',4,'Fall',0],['IND4168240','Heuristic Methods for Optimization',4,'Fall',0],
+    ['IND4210767','Technology, Society and Ethics',4,'Spring',1],['IND4210789','Engineering Project II',4,'Spring',1],['IND4268020','Human Machine Interaction',4,'Spring',0],['IND4210794','Introduction to Risk Analysis and Management',4,'Spring',0],['IND4210795','Case Studies in Industrial Engineering',4,'Spring',0],['IND4210796','Design of Experiments',4,'Spring',0],['IND4216266','Introduction to Fuzzy Logic and Modeling',4,'Spring',0],['IND4216938','System Dynamics',4,'Spring',0],['IND4268230','Engineering Management',4,'Spring',0],['IND4268250','Strategic Management',4,'Spring',0],
+  ],
+  'Computer Engineering': [
+    ['COE1110745','Calculus I',1,'Fall',1],['COE1110746','Physics I',1,'Fall',1],['COE1110747','Physics I Lab',1,'Fall',1],['COE1110748','Introduction to Computer Engineering',1,'Fall',1],['COE1110749','Academic Communication Skills I',1,'Fall',1],['COE1116666','Pre-calculus',1,'Fall',1],['COE1113180','Introduction to Programming',1,'Fall',1],
+    ['COE1210751','Calculus II',1,'Spring',1],['COE1210752','Physics II',1,'Spring',1],['COE1210753','Physics II Lab',1,'Spring',1],['COE1210755','Academic Communication Skills II',1,'Spring',1],['COE1212508','Advanced Programming',1,'Spring',1],['COE1210757','General Chemistry',1,'Spring',0],['COE1213240','Introduction to Material Science',1,'Spring',0],
+    ['COE2112504','Digital Logic Design',2,'Fall',1],['COE2114258','Differential Equations',2,'Fall',1],['COE2110759','Programming for Engineers',2,'Fall',1],['COE2119550','Linear Algebra',2,'Fall',1],['COE2113250','Object-Oriented Programming',2,'Fall',1],['COE2149080','Probability and Random Variables',2,'Fall',1],
+    ['COE2218970','Discrete Mathematics',2,'Spring',1],['COE2233850','Data Structures',2,'Spring',1],['COE2233880','Computer Organization',2,'Spring',1],
+    ['COE3110758','Operating Systems',3,'Fall',1],['COE3115963','Numerical Methods',3,'Fall',1],['COE3149640','Data Communication and Computer Networks',3,'Fall',1],['COE3167930','Principles of Programming Languages',3,'Fall',1],['COE3120530','Microprocessors',3,'Fall',1],['COE3149190','Innovation and Entrepreneurship',3,'Fall',1],
+    ['COE3146020','Electrical Circuits',3,'Fall',0],['COE3114266','Robotics and Intelligent Systems',3,'Fall',0],['COE3168050','Artificial Neural Networks',3,'Fall',0],['COE3115964','DevOps',3,'Fall',0],['COE3167980','Introduction to Machine Learning',3,'Fall',0],['COE3133980','Electronics I',3,'Fall',0],['COE3133990','Signals and Systems',3,'Fall',0],['COE3147020','Introduction to Computer Vision',3,'Fall',0],['COE3168130','Project Management',3,'Fall',0],
+    ['COE3233890','Algorithm Analysis',3,'Spring',1],['COE3249650','Databases',3,'Spring',1],['COE3210763','Web Programming',3,'Spring',0],['COE3215372','Advanced Robotics',3,'Spring',0],['COE3215965','C++ Programming',3,'Spring',0],['COE3268010','Introduction to Deep Learning',3,'Spring',0],['COE3234070','Electronics II',3,'Spring',0],['COE3234090','Communication Systems',3,'Spring',0],['COE3249050','Introduction to Modelling and Optimization',3,'Spring',0],['COE3249070','Applied Statistics',3,'Spring',0],
+    ['COE4167890','Introduction to Formal Languages and Automata Theory',4,'Fall',1],['COE4110764','Engineering Project I',4,'Fall',1],['COE4115373','Software Engineering',4,'Fall',1],['COE4149160','Engineering Economics',4,'Fall',1],['COE4110345','Bioinformatics',4,'Fall',0],['COE4111487','Data Science',4,'Fall',0],['COE4115374','Introduction to Information Security',4,'Fall',0],['COE4116054','Introduction to Biometric Systems',4,'Fall',0],['COE4116665','Special Topics in Computer Engineering',4,'Fall',0],['COE4113564','Introduction to AI',4,'Fall',0],['COE4117455','Information Theory',4,'Fall',0],
+    ['COE4210766','Engineering Project II',4,'Spring',1],['COE4210767','Technology, Society and Ethics',4,'Spring',1],['COE4234050','Biosensors',4,'Spring',0],['COE4234060','Medical Imaging',4,'Spring',0],['COE4267950','Application Development for Mobile Devices',4,'Spring',0],['COE4210344','Digital Signal Processing',4,'Spring',0],['COE4210768','Embedded Systems',4,'Spring',0],['COE4212804','Introduction to Natural Language Processing',4,'Spring',0],['COE4213193','Advanced Software Techniques',4,'Spring',0],['COE4215331','Introduction to Medical Data Analysis',4,'Spring',0],['COE4215966','Introduction to Design Patterns',4,'Spring',0],['COE4216263','Fundamentals of Cybersecurity Operations',4,'Spring',0],['COE4216935','Introduction to Large Language Models',4,'Spring',0],['COE4216936','Introduction to Quantum Computing',4,'Spring',0],['COE4268020','Human Machine Interaction',4,'Spring',0],
+  ],
+};
+const MEDIPOL_ALL = Object.entries(MEDIPOL).flatMap(([dept, list]) => list.map(([code, name, year, sem, req]) => ({code, name, year, sem, req:!!req, dept})));
+const FEATURED_CODES = ['IND4149190','COE3149190'];
+const medipolCourse = code => MEDIPOL_ALL.find(c => c.code === String(code || '').trim().toUpperCase());
+const courseDatalist = id => `<datalist id="${id}">${MEDIPOL_ALL.map(c => `<option value="${c.code}">${esc(c.name)} · ${esc(c.dept)}</option>`).join('')}</datalist>`;
+/* When a Medipol course code is typed, fill in the course name, department, year and semester. */
+function bindCourseAutofill(form){
+  const code = form.querySelector('[name=code]'); if (!code) return;
+  code.addEventListener('input', () => {
+    const c = medipolCourse(code.value); if (!c) return;
+    const set = (n, v) => { const el = form.querySelector(`[name=${n}]`); if (el) el.value = v; };
+    code.value = c.code; set('course', c.name); set('dept', c.dept); set('uni', UNIS[0]); set('year', c.year); set('sem', c.sem);
+  });
+}
 
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -291,23 +395,25 @@ function daysAgo(n){ return new Date(Date.now() - n * 864e5).toISOString(); }
 /* ---------- seed data ---------- */
 function seed(){
   const users = [
-    {id:'u1', name:'Elif Demir', email:'elif@uninotes.app', uni:UNIS[0], dept:'Industrial Engineering', studentId:'2021xxxx', pw:hashPw('demo123'), joined:daysAgo(320)},
-    {id:'u2', name:'Can Yılmaz', email:'can@uninotes.app', uni:UNIS[1], dept:'Computer Engineering', studentId:'1502xxxx', pw:hashPw('demo123'), joined:daysAgo(280)},
-    {id:'u3', name:'Zeynep Kaya', email:'zeynep@uninotes.app', uni:UNIS[2], dept:'Economics', studentId:'2020xxxx', pw:hashPw('demo123'), joined:daysAgo(250)},
-    {id:'u4', name:'Mert Aydın', email:'mert@uninotes.app', uni:UNIS[3], dept:'Business Administration', studentId:'1191xxxx', pw:hashPw('demo123'), joined:daysAgo(200)},
-    {id:'u5', name:'Demo Student', email:'demo@uninotes.app', uni:UNIS[0], dept:'Industrial Engineering', studentId:'6322xxxx', pw:hashPw('demo123'), joined:daysAgo(90)},
-    {id:'u6', name:'Ayşe Çelik', email:'ayse@uninotes.app', uni:UNIS[4], dept:'Industrial Engineering', studentId:'2101xxxx', pw:hashPw('demo123'), joined:daysAgo(150)},
+    {id:'u1', name:'Elif Demir', email:'elif.demir@std.medipol.edu.tr', uni:UNIS[0], dept:'Industrial Engineering', studentId:'2021xxxx', pw:hashPw('demo123'), joined:daysAgo(320)},
+    {id:'u2', name:'Can Yılmaz', email:'can.yilmaz@itu.edu.tr', uni:UNIS[1], dept:'Computer Engineering', studentId:'1502xxxx', pw:hashPw('demo123'), joined:daysAgo(280)},
+    {id:'u3', name:'Zeynep Kaya', email:'zeynep.kaya@std.bogazici.edu.tr', uni:UNIS[2], dept:'Economics', studentId:'2020xxxx', pw:hashPw('demo123'), joined:daysAgo(250)},
+    {id:'u4', name:'Mert Aydın', email:'mert.aydin@marun.edu.tr', uni:UNIS[3], dept:'Business Administration', studentId:'1191xxxx', pw:hashPw('demo123'), joined:daysAgo(200)},
+    {id:'u5', name:'Demo Student', email:'demo@std.medipol.edu.tr', uni:UNIS[0], dept:'Industrial Engineering', studentId:'6322xxxx', pw:hashPw('demo123'), joined:daysAgo(90), role:'moderator'},
+    {id:'u7', name:'Deniz Arslan', email:'deniz.arslan@std.medipol.edu.tr', uni:UNIS[0], dept:'Computer Engineering', studentId:'2122xxxx', pw:hashPw('demo123'), joined:daysAgo(240)},
+    {id:'u8', name:'Selin Koç', email:'selin.koc@std.medipol.edu.tr', uni:UNIS[0], dept:'Industrial Engineering', studentId:'2221xxxx', pw:hashPw('demo123'), joined:daysAgo(210)},
+    {id:'u6', name:'Ayşe Çelik', email:'ayse.celik@std.yildiz.edu.tr', uni:UNIS[4], dept:'Industrial Engineering', studentId:'2101xxxx', pw:hashPw('demo123'), joined:daysAgo(150)},
   ];
   const M = (id, title, type, uni, dept, code, course, year, sem, term, price, seller, pages, age, desc, lines, permitted = false) =>
     ({id, title, type, uni, dept, code, course, year, sem, term, price, sellerId:seller, pages, createdAt:daysAgo(age), desc, preview:lines, permitted, status:'active', file:null});
   const materials = [
-    M('m1','Engineering Economics – Complete Midterm Summary','Summary',UNIS[0],'Industrial Engineering','IE201','Engineering Economics',2,'Fall','2025-2026',49,'u1',18,40,
+    M('m1','Engineering Economics – Complete Midterm Summary','Summary',UNIS[0],'Industrial Engineering','IND3149160','Engineering Economics',3,'Fall','2025-2026',49,'u1',18,40,
       'A compact summary of every topic covered before the midterm: time value of money, uniform series, present/annual worth, IRR and incremental analysis. Each topic has the key formula, a solved example and common exam traps.',
       ['1. Time Value of Money','F = P(1+i)^n   |   P = F(1+i)^-n','Effective annual rate: i_eff = (1 + r/m)^m - 1','2. Uniform Series: A = P [ i(1+i)^n ] / [ (1+i)^n - 1 ]','Example: A machine costs 50,000 TL and saves 12,000 TL per year for 6 years at 10%. Is it worth buying?','3. Present Worth vs. Annual Worth comparison of alternatives','4. Internal Rate of Return and incremental analysis']),
-    M('m2','Operations Research I – Solved Practice Questions (Simplex & Duality)','Practice Questions',UNIS[0],'Industrial Engineering','IE301','Operations Research I',3,'Fall','2025-2026',59,'u1',24,25,
+    M('m2','Operations Research I – Solved Practice Questions (Simplex & Duality)','Practice Questions',UNIS[0],'Industrial Engineering','IND2249050','Introduction to Modelling and Optimization',2,'Spring','2024-2025',59,'u1',24,25,
       '30 exam-style questions with full step-by-step solutions: LP modelling, graphical method, simplex tableau, big-M, duality and sensitivity analysis.',
       ['Q1. Max Z = 3x1 + 5x2  s.t.  x1 <= 4,  2x2 <= 12,  3x1 + 2x2 <= 18,  x1, x2 >= 0','Solution: initial basic variables are s1, s2, s3.','Entering variable: x2 (most negative coefficient in row 0).','Ratio test: min{12/2, 18/2} = 6  ->  s2 leaves the basis.','Optimal solution: x1 = 2, x2 = 6, Z = 36','Q2. Write the dual of the problem above and interpret the shadow prices.']),
-    M('m3','Probability & Statistics – Lecture Notes, Weeks 1–7','Lecture Notes',UNIS[0],'Industrial Engineering','IE211','Probability and Statistics',2,'Fall','2025-2026',39,'u5',32,60,
+    M('m3','Probability and Random Variables – Lecture Notes, Weeks 1–7','Lecture Notes',UNIS[0],'Industrial Engineering','IND2149080','Probability and Random Variables',2,'Fall','2025-2026',39,'u5',32,60,
       'Clean, typed lecture notes for the first seven weeks, organised week by week with definitions, formulas and the examples solved in class.',
       ['Week 1 – Sample spaces and events','P(A ∪ B) = P(A) + P(B) − P(A ∩ B)','Week 2 – Conditional probability and Bayes\' theorem','P(A|B) = P(B|A) · P(A) / P(B)','Week 3 – Discrete random variables: Binomial and Poisson','Week 4 – Continuous random variables: Normal and Exponential']),
     M('m4','Data Structures – Final Exam Study Guide','Study Guide',UNIS[1],'Computer Engineering','BLG223E','Data Structures',2,'Spring','2024-2025',45,'u2',20,120,
@@ -328,7 +434,7 @@ function seed(){
     M('m9','Financial Accounting – Practice Questions with Explanations','Practice Questions',UNIS[3],'Business Administration','ACC101','Financial Accounting',1,'Fall','2025-2026',40,'u4',26,35,
       'Journal entries, adjusting entries, trial balance and depreciation questions. Every answer explains why, not just what.',
       ['Q1. Record the journal entry: equipment purchased for 20,000 TL cash.','Answer: Dr Equipment 20,000 / Cr Cash 20,000','Why: one asset increases and another asset decreases, so the equation stays balanced.','Q2. Prepare an adjusted trial balance from the data below.','Q3. Calculate straight-line depreciation for a 5-year asset.']),
-    M('m10','Production Planning & Control – Lecture Notes','Lecture Notes',UNIS[0],'Industrial Engineering','IE305','Production Planning and Control',3,'Spring','2024-2025',50,'u1',40,100,
+    M('m10','Production Planning & Control – Lecture Notes','Lecture Notes',UNIS[0],'Industrial Engineering','IND3149120','Production Planning and Control',3,'Fall','2024-2025',50,'u1',40,100,
       'Complete lecture notes: forecasting, aggregate planning, MRP, inventory models and lot sizing, with solved numerical examples.',
       ['Forecasting: moving average and exponential smoothing F(t+1) = αD(t) + (1 − α)F(t)','Aggregate planning: chase vs. level strategy','MRP: gross requirements, scheduled receipts, net requirements','EOQ = √(2DS / H)','Lot sizing: lot-for-lot, EOQ, POQ']),
     M('m11','Linear Algebra – Free One-Page Summary','Summary',UNIS[1],'Computer Engineering','MAT261','Linear Algebra',2,'Fall','2025-2026',0,'u2',2,15,
@@ -337,11 +443,43 @@ function seed(){
     M('m12','Calculus I – Past Final 2025 + Solutions','Past Exam',UNIS[4],'Mathematics','MAT1001','Calculus I',1,'Spring','2024-2025',25,'u6',10,50,
       'The Spring 2025 Calculus I final with detailed solutions. Shared with department permission – past finals are published by the department for practice.',
       ['MAT1001 Final Exam – Spring 2025 (shared with department permission)','Q1. Evaluate lim x→0 (sin 3x) / x.   Solution: 3','Q2. Find dy/dx for y = x² eˣ.   Solution: eˣ (x² + 2x)','Q3. Integrate x cos x dx by parts.','Q4. Find the area between y = x² and y = x.'], true),
+    M('m13','Innovation and Entrepreneurship – Course Summary','Summary',UNIS[0],'Industrial Engineering','IND4149190','Innovation and Entrepreneurship',4,'Fall','2025-2026',45,'u1',2,6,
+      'The whole course in two pages: types of innovation, finding opportunities, the 9 blocks of the Business Model Canvas, lean startup and MVP, TAM/SAM/SOM, financing and a pitch checklist.',
+      ['1. Innovation – invention vs. innovation; incremental, radical and disruptive','2. Finding opportunities and validating the problem','3. Business Model Canvas – the 9 blocks and the question each one answers','4. Lean startup: Build → Measure → Learn, MVP, pivot','5. Market size: TAM, SAM, SOM','6. Financing and intellectual property']),
+    M('m14','Innovation and Entrepreneurship – Practice Questions with Answers','Practice Questions',UNIS[0],'Computer Engineering','COE3149190','Innovation and Entrepreneurship',3,'Fall','2025-2026',35,'u7',1,4,
+      'Five exam-style questions with model answers: invention vs. innovation, BMC blocks, MVP, a TAM/SAM/SOM calculation and intellectual property.',
+      ['Q1. What is the difference between invention and innovation?','Q2. Which BMC block does “15% commission per sale” belong to?','Q3. Explain the purpose of an MVP with an example.','Q4. TAM 6M, SAM 400k, 2% share → SOM = 8,000 students','Q5. Two ways a software startup can protect its IP']),
+    M('m15','Databases – SQL Practice Questions with Solutions','Practice Questions',UNIS[0],'Computer Engineering','COE3249650','Databases',3,'Spring','2024-2025',40,'u7',1,75,
+      'SQL questions on SELECT, GROUP BY, HAVING and JOIN, plus a normalisation question, each with the full solution.',
+      ['Tables: Student(sid, name, dept), Course(cid, title, credits), Enroll(sid, cid, grade)','Q1. List the names of students in Computer Engineering','Q2. Number of students in each course – GROUP BY','Q3. Courses with an average grade above 80 – HAVING','Q4. Three-table JOIN','Q5. Why is the table not in 2NF?']),
+    M('m16','Operating Systems – Lecture Notes','Lecture Notes',UNIS[0],'Computer Engineering','COE3110758','Operating Systems',3,'Fall','2025-2026',45,'u7',1,18,
+      'Processes and threads, CPU scheduling with a worked FCFS vs. SJF example, synchronisation, deadlocks and paging.',
+      ['1. Processes and threads – process states','2. CPU scheduling: FCFS, SJF, Round Robin, Priority','Example: FCFS average waiting time 17 vs. SJF 3','3. Synchronisation: mutex, semaphores, monitors','4. Deadlocks – four conditions and the Banker’s algorithm','5. Memory – paging and page replacement']),
+    M('m17','Quality Engineering – SPC Summary','Summary',UNIS[0],'Industrial Engineering','IND3110786','Quality Engineering',3,'Fall','2025-2026',39,'u5',1,11,
+      'Control charts (X̄–R, p and c charts) with a solved limit calculation, process capability Cp and Cpk, and Six Sigma DMAIC.',
+      ['1. Statistical process control – common vs. special causes','2. X̄ and R charts: UCL = X̿ + A₂R̄','Example: n = 5, X̿ = 50, R̄ = 4 → UCL 52.31, LCL 47.69','3. p-chart and c-chart limits','4. Process capability Cp and Cpk','5. Six Sigma – DMAIC']),
+    M('m18','Modelling and Simulation – Arena Study Guide','Study Guide',UNIS[0],'Industrial Engineering','IND3149030','Modelling and Simulation',3,'Fall','2025-2026',49,'u8',1,9,
+      'Arena basics in one guide: the main modules, input analysis, replications and confidence intervals, and how to verify a model with an M/M/1 calculation.',
+      ['1. Why simulate?','2. Arena modules: Create, Process, Decide, Assign, Dispose','3. Input analysis – fitting distributions','4. Output analysis – replications, confidence intervals, warm-up','5. Verifying the model with M/M/1: Lq = ρ²/(1 − ρ)']),
+    M('m19','Introduction to Game Theory – Summary','Summary',UNIS[0],'Industrial Engineering','IND3115968','Introduction to Game Theory',3,'Fall','2025-2026',0,'u8',1,7,
+      'A free summary: dominated strategies, Nash equilibrium with the prisoner’s dilemma, mixed strategies and backward induction.',
+      ['1. Normal-form games and dominated strategies','2. Nash equilibrium','Prisoner’s dilemma: (Defect, Defect) is the unique equilibrium','3. Mixed strategies – Matching Pennies','4. Sequential games and backward induction']),
   ];
+  /* Real sample PDFs hosted next to the site (files/m1.pdf …) so every visitor can preview and download them. */
+  const REAL_PAGES = {m1:2, m2:1, m3:1, m4:1, m5:1, m6:1, m7:1, m8:1, m9:1, m10:1, m11:1, m12:1, m13:2, m14:1, m15:1, m16:1, m17:1, m18:1, m19:1};
+  materials.forEach(m => { if (REAL_PAGES[m.id]) { m.pages = REAL_PAGES[m.id]; m.fileUrl = 'files/' + m.id + '.pdf'; } });
+  const fix = (id, o) => Object.assign(materials.find(m => m.id === id), o);
+  fix('m2', {title:'Modelling and Optimization – Solved Practice Questions (Simplex & Duality)', desc:'Five exam-style questions with full step-by-step solutions: simplex method, duality, shadow prices, LP modelling and the big-M method.'});
+  fix('m4', {desc:'Everything you need for the final in one guide: complexity table, stacks and queues, BST deletion, heaps and hashing, plus practice questions with answers.'});
+  fix('m5', {title:'Algorithms – Midterm Practice Exam with Solutions', desc:'A practice exam in the style of a typical BLG335E midterm, with full solutions. Demo sample: the questions are illustrative and are not an official exam of any university.',
+    preview:['Midterm practice exam – sample written for the UniNotes demo','Q1 (20 pts) Solve T(n) = 2T(n/2) + n using the Master Theorem.','Solution: a = 2, b = 2, f(n) = n  ->  Case 2  ->  T(n) = Θ(n log n)','Q2 (25 pts) Apply one Lomuto partition to [7, 2, 9, 4, 3, 8].','Q3 (25 pts) Show that building a heap takes O(n) time.']});
+  fix('m12', {title:'Calculus I – Final Practice Exam + Solutions', desc:'A final practice exam in the style of a typical Calculus I final, with detailed solutions. Demo sample: the questions are illustrative and are not an official exam of any university.',
+    preview:['Final practice exam – sample written for the UniNotes demo','Q1. Evaluate lim x→0 (sin 3x) / x.   Solution: 3','Q2. Find dy/dx for y = x² eˣ.   Solution: eˣ (x² + 2x)','Q3. Integrate x cos x dx by parts.','Q4. Find the area between y = x² and y = x.']});
   const P = (buyer, mat, age) => { const m = materials.find(x => x.id === mat); return {id:uid('p'), materialId:mat, buyerId:buyer, price:m.price, commission:+(m.price*COMMISSION).toFixed(2), date:daysAgo(age)}; };
   const purchases = [P('u2','m1',30),P('u3','m1',28),P('u4','m1',20),P('u6','m1',12),P('u3','m2',18),P('u4','m2',9),P('u1','m4',80),P('u3','m4',60),
     P('u1','m6',40),P('u2','m7',100),P('u1','m8',70),P('u2','m9',20),P('u2','m10',50),P('u4','m3',33),P('u6','m3',14),
-    P('u1','m5',60),P('u3','m5',55),P('u4','m5',41),P('u1','m11',10),P('u6','m12',30),P('u2','m12',22)];
+    P('u1','m5',60),P('u3','m5',55),P('u4','m5',41),P('u1','m11',10),P('u6','m12',30),P('u2','m12',22),
+    P('u8','m13',5),P('u7','m13',4),P('u2','m13',3),P('u5','m14',3),P('u8','m15',60),P('u1','m16',15),P('u8','m16',12),P('u1','m18',8),P('u7','m18',6),P('u1','m19',5)];
   const R = (user, mat, stars, text, age) => ({id:uid('r'), materialId:mat, userId:user, stars, text, date:daysAgo(age)});
   const reviews = [
     R('u2','m1',5,'Saved me before the midterm, the formulas are very clear.',25), R('u3','m1',4,'Good summary. A few more examples would be nice.',22),
@@ -350,12 +488,24 @@ function seed(){
     R('u1','m6',4,'Short and clear chapter summaries.',35), R('u2','m7',5,'The worked examples helped me a lot.',90),
     R('u4','m3',4,'Well organised weekly notes.',30), R('u6','m12',5,'Solutions are detailed, thank you!',25),
     R('u2','m10',4,'Covers everything in the syllabus.',45), R('u2','m9',5,'Explanations are better than the textbook.',15),
+    R('u8','m13',5,'The BMC table and the TAM/SAM/SOM part helped a lot for our term project.',4), R('u7','m13',5,'Short, clear and covers the whole course.',3),
+    R('u5','m14',4,'Good practice before the exam, the SOM question is very typical.',2), R('u1','m16',5,'The scheduling example is explained perfectly.',13),
+    R('u1','m18',5,'Saved me in the Arena project.',7), R('u8','m15',4,'Clear SQL solutions.',55),
   ];
   const notifications = [
-    {id:uid('n'), userId:'u5', text:'Your material "Probability & Statistics – Lecture Notes, Weeks 1–7" was sold. You earned ' + money(39*(1-COMMISSION)) + '.', date:daysAgo(14), read:false},
+    {id:uid('n'), userId:'u5', text:'Your material "Probability and Random Variables – Lecture Notes, Weeks 1–7" was sold. You earned ' + money(39*(1-COMMISSION)) + '.', date:daysAgo(14), read:false},
     {id:uid('n'), userId:'u5', text:'Welcome to UniNotes! Upload your first material to start earning.', date:daysAgo(90), read:true},
   ];
-  return {users, materials, purchases, reviews, notifications, reports:[], currentUserId:null};
+  const reports = [{id:uid('rep'), materialId:'m9', userId:'u3', reason:'Wrong or misleading content', note:'The answer to Q3 looks incorrect.', date:daysAgo(2), status:'open'}];
+  const tickets = [{id:uid('t'), topic:'Feedback / suggestion', email:'mert.aydin@marun.edu.tr', msg:'Could you add a filter for exam type (midterm / final)?', date:daysAgo(4), status:'open'}];
+  const requests = [
+    {id:'q1', userId:'u2', uni:UNIS[0], dept:'Industrial Engineering', code:'IND3249150', course:'Advanced Operations Research', type:'Past Exam', note:'Looking for a past final with solutions (permitted only) – especially sensitivity analysis questions.', date:daysAgo(3), status:'open'},
+    {id:'q2', userId:'u4', uni:UNIS[2], dept:'Economics', code:'EC202', course:'Intermediate Macroeconomics', type:'Summary', note:'A short summary of the IS-LM and AD-AS chapters before the midterm.', date:daysAgo(5), status:'open'},
+    {id:'q4', userId:'u4', uni:UNIS[0], dept:'Computer Engineering', code:'COE3149190', course:'Innovation and Entrepreneurship', type:'Study Guide', note:'A guide for writing the business plan and the final pitch – how to calculate market size and build the BMC.', date:daysAgo(2), status:'open'},
+    {id:'q3', userId:'u6', uni:UNIS[4], dept:'Industrial Engineering', code:'IE204', course:'Probability and Statistics II', type:'Practice Questions', note:'Hypothesis testing practice questions with step-by-step solutions.', date:daysAgo(1), status:'open'},
+  ];
+  const follows = [{userId:'u5', code:'IND3149160'}, {userId:'u5', code:'IND4149190'}];
+  return {users, materials, purchases, reviews, notifications, reports, tickets, requests, follows, favorites:[{userId:'u5', materialId:'m7'}], applications:[], waitlist:[], currentUserId:null};
 }
 
 /* ---------- storage ---------- */
@@ -377,6 +527,7 @@ function approvePending(){
   db.materials.filter(m => m.status === 'pending' && Date.now() - new Date(m.createdAt) > 4000).forEach(m => {
     m.status = 'active'; changed = true;
     db.notifications.push({id:uid('n'), userId:m.sellerId, text:`Good news! "${m.title}" was approved and is now visible to students.`, date:new Date().toISOString(), read:false});
+    onPublished(m);
   });
   if (changed) saveDB();
 }
@@ -389,7 +540,7 @@ const matById = id => db.materials.find(m => m.id === id);
 const reviewsOf = id => db.reviews.filter(r => r.materialId === id);
 const salesOf = id => db.purchases.filter(p => p.materialId === id);
 const owns = (u, m) => u && m && m.sellerId === u.id;
-const bought = (u, m) => u && m && db.purchases.some(p => p.buyerId === u.id && p.materialId === m.id);
+const bought = (u, m) => u && m && db.purchases.some(p => p.buyerId === u.id && p.materialId === m.id && !p.refunded);
 function avgRating(id){ const r = reviewsOf(id); return r.length ? r.reduce((a, b) => a + b.stars, 0) / r.length : 0; }
 function sellerRating(uidv){
   const ids = db.materials.filter(m => m.sellerId === uidv).map(m => m.id);
@@ -397,6 +548,17 @@ function sellerRating(uidv){
   return {avg: r.length ? r.reduce((a, b) => a + b.stars, 0) / r.length : 0, count: r.length};
 }
 const visible = m => m.status === 'active';
+const isVerified = u => /\.edu(\.tr)?$/i.test((u && u.email) || '');
+const vBadge = u => isVerified(u) ? ' <span class="vbadge" title="Registered with a university e-mail">✓ Verified student</span>' : '';
+const isFav = (u, m) => u && (db.favorites || []).some(f => f.userId === u.id && f.materialId === m.id);
+const follows = (u, code) => u && (db.follows || []).some(f => f.userId === u.id && f.code === code);
+/* Workflow automation (demo): when a material goes live, followers of that course are notified. */
+function onPublished(m){
+  (db.follows || []).filter(f => f.code === m.code && f.userId !== m.sellerId)
+    .forEach(f => notify(f.userId, `New material for ${m.code}: "${m.title}" was just published.`));
+}
+function paidSalesOf(sellerId){ return db.purchases.filter(p => p.price > 0 && !p.refunded && (matById(p.materialId) || {}).sellerId === sellerId).length; }
+function commissionFor(m){ return paidSalesOf(m.sellerId) < FOUNDING_SALES ? 0 : +(m.price * COMMISSION).toFixed(2); }
 function notify(userId, text){ db.notifications.push({id:uid('n'), userId, text, date:new Date().toISOString(), read:false}); }
 
 /* ---------- UI pieces ---------- */
@@ -419,7 +581,7 @@ function card(m){
     <div class="meta">${esc(m.uni)}</div>
     <div class="meta">Year ${esc(m.year)} · ${esc(m.sem)} ${esc(m.term)} · ${esc(m.pages)} pages</div>
     <div style="margin-top:8px">${stars(avgRating(m.id), true, r.length)}</div>
-    <div class="bottom"><span class="price ${m.price === 0 ? 'free' : ''}">${money(m.price)}</span><span class="meta">by ${esc(userById(m.sellerId).name)}</span></div>
+    <div class="bottom"><span class="price ${m.price === 0 ? 'free' : ''}">${money(m.price)}</span><span class="meta">by ${esc(userById(m.sellerId).name)}${isVerified(userById(m.sellerId)) ? ' <span style="color:#0b6e37" title="Verified student">✓</span>' : ''}</span></div>
   </a>`;
 }
 function emptyState(icon, title, text, btn = ''){
@@ -478,15 +640,34 @@ function route(){
     case 'browse': return renderBrowse(app, params);
     case 'material': return renderMaterial(app, parts[1]);
     case 'seller': return renderSeller(app, parts[1]);
-    case 'upload': return requireAuth(renderUpload, app);
+    case 'upload': return requireAuth(renderUpload, app, params);
+    case 'requests': return renderRequests(app, params);
+    case 'courses': return renderCourses(app, params);
     case 'library': return requireAuth(renderLibrary, app);
     case 'me': return requireAuth(renderDashboard, app);
     case 'login': return renderLogin(app, params);
+    case 'about': return renderAbout(app);
+    case 'business': return renderBusiness(app);
+    case 'premium': return renderPremium(app);
+    case 'partners': return renderPartners(app);
+    case 'moderation': return requireAuth(renderModeration, app);
     case 'register': return renderRegister(app, params);
     default: app.innerHTML = `<div class="container" style="padding:60px 0">${emptyState('🧭','Page not found','The page you are looking for does not exist.','<a class="btn" href="#/">Go home</a>')}</div>`;
   }
 }
 window.addEventListener('hashchange', route);
+/* Accessibility: give every form control a name taken from its visible label (screen readers). */
+function a11yLabels(root){
+  root.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),select,textarea').forEach(el => {
+    if (el.getAttribute('aria-label') || el.id && root.querySelector(`label[for="${el.id}"]`) || el.closest('label')) return;
+    const box = el.closest('.field'); let txt = '';
+    if (box) { const l = box.querySelector('label'); if (l) txt = l.textContent; }
+    if (!txt) { let p = el.previousElementSibling; while (p && !/^H\d$/.test(p.tagName) && p.tagName !== 'LABEL') p = p.previousElementSibling; if (p) txt = p.textContent; }
+    if (!txt) txt = el.getAttribute('placeholder') || el.name || '';
+    if (txt) el.setAttribute('aria-label', txt.replace(/\*/g, '').trim());
+  });
+}
+new MutationObserver(() => a11yLabels(document)).observe(document.body, {childList:true, subtree:true});
 
 /* ---------- HOME ---------- */
 function renderHome(app){
@@ -499,7 +680,7 @@ function renderHome(app){
     <h1>Find the notes that get you through finals.</h1>
     <p>Lecture notes, summaries, study guides, practice questions and permitted past exams, organised by university, department and course. Written by students, for students.</p>
     <form class="search-big" id="heroSearch">
-      <input type="search" name="q" placeholder="Search by course code, course name or topic (e.g. IE201, simplex)…" aria-label="Search">
+      <input type="search" name="q" placeholder="Search by course code, course name or topic (e.g. IND4149190, simplex)…" aria-label="Search">
       <button class="btn" type="submit">Search</button>
     </form>
     <div class="chips">${TYPES.map(t => `<a class="chip" href="#/browse?type=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>
@@ -508,6 +689,15 @@ function renderHome(app){
       <div><b>${db.users.length}</b><span>students</span></div>
       <div><b>${unis}</b><span>universities</span></div>
       <div><b>${db.purchases.length}</b><span>downloads</span></div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-bottom:0"><div class="container">
+    <div class="card feature-course">
+      <div class="grow"><span class="badge ok">⭐ Featured course · Istanbul Medipol University</span>
+        <h2 style="margin:8px 0 6px">Innovation and Entrepreneurship</h2>
+        <p style="margin:0" class="hint">IND4149190 (Industrial Engineering, Year 4 Fall) · COE3149190 (Computer Engineering, Year 3 Fall). Business Model Canvas, lean startup, market size and pitch – summaries and practice questions from students who took the course.</p></div>
+      <div class="feature-actions"><a class="btn" href="#/browse?q=Innovation%20and%20Entrepreneurship">See materials</a><a class="btn secondary" href="#/courses">All Medipol courses</a></div>
     </div>
   </div></section>
 
@@ -521,11 +711,20 @@ function renderHome(app){
     <div class="grid">${recent.map(card).join('')}</div>
   </div></section>
 
+  <section class="block" style="padding-top:0"><div class="container">
+    <div class="section-head"><div><h2>Why UniNotes is different</h2><p>Three functions in one platform, instead of searching through groups and unrelated websites.</p></div><a href="#/about">Our story →</a></div>
+    <div class="diff">
+      <div class="card"><div class="ic">🛒</div><h3>Student marketplace</h3><p>Buy and sell original, student-made study materials. Sellers keep ${100 - COMMISSION * 100}% of every sale.</p></div>
+      <div class="card"><div class="ic">🎯</div><h3>Exam preparation</h3><p>Practice questions, study guides and permitted past exams from previous academic years help you learn the exam format.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>AI study tools <span class="badge warn">coming soon</span></h3><p>Automatic summaries, key concepts and practice questions generated from your materials. <a href="#/premium">Learn more</a></p></div>
+    </div>
+  </div></section>
+
   <section class="block" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="container">
     <div class="section-head"><div><h2>How UniNotes works</h2><p>Three simple steps, for buyers and for sellers.</p></div></div>
     <div class="steps">
       <div class="card step"><div class="num">1</div><h3>Find</h3><p>Filter by university, department, course, academic year and semester. Look at the preview before you buy.</p></div>
-      <div class="card step"><div class="num">2</div><h3>Buy securely</h3><p>Pay once and the file stays in your library. Rate the material to help other students.</p></div>
+      <div class="card step"><div class="num">2</div><h3>Buy securely</h3><p>Pay once and the file stays in your library, with a ${REFUND_DAYS}-day money-back guarantee. Rate the material to help other students.</p></div>
       <div class="card step"><div class="num">3</div><h3>Sell your notes</h3><p>Upload your original notes, set a price and earn ${100 - COMMISSION * 100}% of every sale.</p></div>
     </div>
   </div></section>
@@ -558,8 +757,10 @@ function renderBrowse(app, params){
       <select name="dept"><option value="">All departments</option>${opts(uniq('dept'), p('dept'))}</select>
       <h4>Course</h4>
       <select name="code"><option value="">All courses</option>${[...new Map(active.map(m => [m.code, m.course]))].sort().map(([c, n]) => `<option value="${esc(c)}" ${c === p('code') ? 'selected' : ''}>${esc(c)} – ${esc(n)}</option>`).join('')}</select>
-      <h4>Academic year</h4>
+      <h4>Class year</h4>
       <select name="year"><option value="">Any year</option>${opts([1,2,3,4], p('year'))}</select>
+      <h4>Academic term</h4>
+      <select name="term"><option value="">Any term</option>${opts(uniq('term').reverse(), p('term'))}</select>
       <h4>Semester</h4>
       <select name="sem"><option value="">Any semester</option>${opts(['Fall','Spring','Summer'], p('sem'))}</select>
       <h4>Price</h4>
@@ -569,7 +770,7 @@ function renderBrowse(app, params){
     <div>
       <div class="toolbar">
         <input type="search" id="q" placeholder="Search title, course code, topic…" value="${esc(p('q'))}">
-        <select id="sort" style="width:auto">
+        <select id="sort" style="width:auto" aria-label="Sort by">
           <option value="rating" ${p('sort') === 'rating' ? 'selected' : ''}>Top rated</option>
           <option value="popular" ${p('sort') === 'popular' ? 'selected' : ''}>Most popular</option>
           <option value="new" ${p('sort') === 'new' ? 'selected' : ''}>Newest</option>
@@ -589,7 +790,7 @@ function renderBrowse(app, params){
     const sort = $('#sort').value;
     let list = active.filter(m =>
       (!f.type || m.type === f.type) && (!f.uni || m.uni === f.uni) && (!f.dept || m.dept === f.dept) &&
-      (!f.code || m.code === f.code) && (!f.year || String(m.year) === f.year) && (!f.sem || m.sem === f.sem) &&
+      (!f.code || m.code === f.code) && (!f.year || String(m.year) === f.year) && (!f.sem || m.sem === f.sem) && (!f.term || m.term === f.term) &&
       (!f.price || (f.price === 'free' ? m.price === 0 : m.price > 0)) &&
       (!q || [m.title, m.code, m.course, m.desc, m.dept, m.uni, ...(m.preview || [])].join(' ').toLowerCase().includes(q)));
     const sorters = {
@@ -600,7 +801,7 @@ function renderBrowse(app, params){
     list.sort(sorters[sort] || sorters.rating);
     $('#count').textContent = `${list.length} material${list.length === 1 ? '' : 's'} found`;
     $('#results').innerHTML = list.length ? list.map(card).join('')
-      : `<div style="grid-column:1/-1">${emptyState('🔎','No materials found','Try removing some filters or searching for something else.', '<a class="btn" href="#/upload">Upload the first one</a>')}</div>`;
+      : `<div style="grid-column:1/-1">${emptyState('🔎','No materials found','Try removing some filters or searching for something else.', '<a class="btn" href="#/requests">Request this material</a> <a class="btn secondary" href="#/upload">Upload one</a>')}</div>`;
     const sp = new URLSearchParams(); Object.entries(f).forEach(([k, v]) => v && sp.set(k, v));
     if (q) sp.set('q', $('#q').value.trim()); if (sort !== 'rating') sp.set('sort', sort);
     history.replaceState(null, '', '#/browse' + (sp.toString() ? '?' + sp : ''));
@@ -628,15 +829,15 @@ function renderMaterial(app, id){
   let action;
   if (isOwner) action = `<a class="btn secondary block" href="#/me">This is your material – view dashboard</a>`;
   else if (hasIt) action = `<button class="btn block" id="dlBtn">⬇ Download file</button><p class="hint" style="text-align:center">You own this material. It is also in <a href="#/library">My Library</a>.</p>`;
-  else action = `<button class="btn block" id="buyBtn">${m.price === 0 ? 'Get it for free' : 'Buy now · ' + money(m.price)}</button>`;
+  else action = `<button class="btn block" id="buyBtn">${m.price === 0 ? 'Get it for free' : 'Buy now · ' + money(m.price)}</button>${m.price ? `<p class="hint" style="text-align:center;margin:8px 0 0">🛡️ ${REFUND_DAYS}-day money-back guarantee if it doesn't match the description</p>` : ''}`;
 
   app.innerHTML = `
   <div class="container crumbs"><a href="#/browse">Browse</a> › <a href="#/browse?uni=${encodeURIComponent(m.uni)}">${esc(m.uni)}</a> › <a href="#/browse?code=${encodeURIComponent(m.code)}">${esc(m.code)}</a></div>
   <div class="container detail">
     <div>
       <div class="card paper-wrap">
-        <div class="paper-label"><span>📄 PDF preview · page 1 of ${esc(m.pages)}</span><span>${unlocked ? '<span class="badge ok">Full access</span>' : '<span class="badge gray">Preview</span>'}</span></div>
-        <div class="paper">
+        <div class="paper-label"><span id="pageCount">📄 PDF preview · page 1 of ${esc(m.pages)}</span><span>${unlocked ? '<span class="badge ok">Full access</span>' : '<span class="badge gray">Preview</span>'}</span></div>
+        <div class="paper" id="paperBox">
           <h2>${esc(m.title)}</h2>
           <div class="sub">${esc(m.code)} ${esc(m.course)} · ${esc(m.uni)} · ${esc(m.sem)} ${esc(m.term)}</div>
           ${shown.map(l => `<p>${esc(l)}</p>`).join('')}
@@ -674,12 +875,30 @@ function renderMaterial(app, id){
       </dl>
       <div class="big-price ${m.price === 0 ? 'price free' : ''}">${money(m.price)}</div>
       ${action}
-      <a class="seller-row" href="#/seller/${seller.id}"><span class="avatar">${initials(seller.name)}</span><div><b>${esc(seller.name)}</b><div class="hint" style="margin:0">${esc(seller.dept)} · ${sr.count ? '★ ' + sr.avg.toFixed(1) + ' seller rating' : 'New seller'}</div></div></a>
-      <div class="ai-soon">✨ <b>AI study tools – coming soon</b><br>Automatic summaries, key concepts and practice questions generated from this material.</div>
+      <a class="seller-row" href="#/seller/${seller.id}"><span class="avatar">${initials(seller.name)}</span><div><b>${esc(seller.name)}</b>${vBadge(seller)}<div class="hint" style="margin:0">${esc(seller.dept)} · ${sr.count ? '★ ' + sr.avg.toFixed(1) + ' seller rating' : 'New seller'}</div></div></a>
+      <div class="ai-soon">✨ <b>AI study tools – coming with Premium</b><br>Automatic summaries, key concepts and practice questions generated from this material.<button class="btn secondary sm block" id="aiBtn" style="margin-top:10px">✨ Try AI study tools (preview)</button></div>
+      <div class="act-row"><button class="btn secondary sm" id="favBtn">${isFav(u, m) ? '♥ Saved' : '♡ Save for later'}</button><button class="btn secondary sm" id="followBtn">${follows(u, m.code) ? '🔔 Following ' + esc(m.code) : '🔔 Follow ' + esc(m.code)}</button><button class="btn secondary sm" id="shareBtn">🔗 Share with a classmate</button></div>
       <div class="links-row"><span class="hint" style="margin:0">Uploaded ${fmtDate(m.createdAt)}</span>${!isOwner ? '<button class="link-btn" id="reportBtn">⚑ Report content</button>' : ''}</div>
     </aside>
   </div>`;
 
+  if (m.file || m.fileUrl) renderPdfPreview(m, unlocked);
+  $('#aiBtn').onclick = () => showAiPreview(m);
+  $('#shareBtn').onclick = () => { const link = location.origin + location.pathname + '#/material/' + m.id; (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => toast('Link copied – send it to your class group!')).catch(() => toast('Copy this link: ' + link)); };
+  $('#favBtn').onclick = () => {
+    if (!u) { go('#/login?next=' + encodeURIComponent('#/material/' + m.id)); return; }
+    db.favorites = db.favorites || [];
+    if (isFav(u, m)) { db.favorites = db.favorites.filter(f => !(f.userId === u.id && f.materialId === m.id)); toast('Removed from saved materials.'); }
+    else { db.favorites.push({userId:u.id, materialId:m.id}); toast('Saved! Find it in My Library.'); }
+    saveDB(); $('#favBtn').textContent = isFav(u, m) ? '♥ Saved' : '♡ Save for later';
+  };
+  $('#followBtn').onclick = () => {
+    if (!u) { go('#/login?next=' + encodeURIComponent('#/material/' + m.id)); return; }
+    db.follows = db.follows || [];
+    if (follows(u, m.code)) { db.follows = db.follows.filter(f => !(f.userId === u.id && f.code === m.code)); toast(`You no longer follow ${m.code}.`); }
+    else { db.follows.push({userId:u.id, code:m.code}); toast(`You will be notified about new ${m.code} materials.`); }
+    saveDB(); $('#followBtn').textContent = follows(u, m.code) ? '🔔 Following ' + m.code : '🔔 Follow ' + m.code;
+  };
   const buy = $('#buyBtn'); if (buy) buy.onclick = () => startPurchase(m);
   const dl = $('#dlBtn'); if (dl) dl.onclick = () => downloadMaterial(m);
   const rep = $('#reportBtn'); if (rep) rep.onclick = () => reportContent(m);
@@ -699,35 +918,120 @@ function renderMaterial(app, id){
   }
 }
 
+/* ---------- REAL PDF PREVIEW (first page of an uploaded PDF, via pdf.js) ---------- */
+function loadPdfJs(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(window.pdfjsLib); };
+    s.onerror = rej; document.head.appendChild(s);
+  });
+}
+async function renderPdfPreview(m, unlocked){
+  let data = null;
+  try { data = localStorage.getItem(FILE_PREFIX + m.id); } catch (e) {}
+  if (!data && !m.fileUrl) return;
+  try {
+    const lib = await loadPdfJs();
+    const src = data ? {data: Uint8Array.from(atob(data.split(',')[1]), c => c.charCodeAt(0))} : {url: m.fileUrl};
+    const pdf = await lib.getDocument(src).promise;
+    const page = await pdf.getPage(1);
+    const vp = page.getViewport({scale: 1.5});
+    const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.className = 'pdf-canvas';
+    await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+    const box = $('#paperBox'); if (!box) return;
+    if (unlocked) { box.replaceWith(c); }
+    else {
+      const wrap = document.createElement('div'); wrap.className = 'pdf-locked'; wrap.appendChild(c);
+      wrap.insertAdjacentHTML('beforeend', `<div class="fade"><div><div style="font-size:26px">🔒</div><b>Preview ends here</b><div class="hint">${m.price === 0 ? 'Get it for free' : 'Buy'} to open the full document</div></div></div>`);
+      box.replaceWith(wrap);
+    }
+    const lbl = $('#pageCount'); if (lbl) lbl.textContent = '📄 PDF preview · ' + pdf.numPages + (pdf.numPages > 1 ? ' pages' : ' page');
+  } catch (e) { /* keep the text preview if the PDF cannot be rendered */ }
+}
+
 /* ---------- PURCHASE (simulated) ---------- */
+const DEMO_CARDS = ['5528790000000008', '4766620000000001'];
+function luhn(n){ let sum = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } sum += d; alt = !alt; } return sum % 10 === 0; }
 function startPurchase(m){
   const u = me();
   if (!u) { go('#/login?next=' + encodeURIComponent('#/material/' + m.id)); return; }
   if (m.price === 0) { completePurchase(m); return; }
+  const commission = commissionFor(m), founding = commission === 0;
+  // Step 1 – order summary + payment provider screen
   openModal(`<h2>Checkout</h2>
     <p class="hint" style="margin-top:0">${esc(m.title)}</p>
     <div class="order-line"><span>Material price</span><span>${money(m.price)}</span></div>
     <div class="order-line"><span>Service fee</span><span>0 ₺</span></div>
     <div class="order-line total"><span>Total</span><span>${money(m.price)}</span></div>
-    <div class="pay-demo">🔒 <b>Secure payment (demo mode)</b><br>
-      In the live version this step is handled by a licensed payment provider (e.g. iyzico or Stripe), so UniNotes never stores card details.
-      In this demo no card is needed and no money is taken.</div>
-    <div class="modal-actions"><button class="btn secondary" data-close>Cancel</button><button class="btn" id="payBtn">Pay ${money(m.price)} (demo)</button></div>`);
+    <div class="pay-box">
+      <div class="pay-head"><span>🔒 Secure payment</span><span class="pay-brand">powered by <b>iyzico</b> <span class="badge warn">demo</span></span></div>
+      <div class="demo-card"><div><b>🧪 Demo test card</b><div class="hint" style="margin:0">For testing only – no real money is taken.</div></div><button type="button" class="btn sm" id="useDemoCard">Use demo card</button></div>
+      <div id="cardErr"></div>
+      <div class="field"><label>Card number</label><input type="text" id="cNum" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="0000 0000 0000 0000"></div>
+      <div class="field"><label>Name on card</label><input type="text" id="cName" autocomplete="off" placeholder="As written on the card"></div>
+      <div class="row2"><div class="field"><label>Expiry (MM/YY)</label><input type="text" id="cExp" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY"></div><div class="field"><label>CVC</label><input type="password" id="cCvc" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="123"></div></div>
+      <p class="hint" style="margin:0">Demo mode: only the demo test card is accepted. <b>Do not enter real card details.</b> In the live version this form belongs to the licensed payment provider (iyzico or Stripe), so card data never reaches UniNotes.</p>
+    </div>
+    <div class="modal-actions"><button class="btn secondary" data-close>Cancel</button><button class="btn" id="payBtn">Pay ${money(m.price)}</button></div>`);
+  const cNum = $('#cNum'), cExp = $('#cExp');
+  cNum.oninput = () => { const d = cNum.value.replace(/\D/g, '').slice(0, 16); cNum.value = d.replace(/(.{4})/g, '$1 ').trim(); };
+  cExp.oninput = () => { const d = cExp.value.replace(/\D/g, '').slice(0, 4); cExp.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; };
+  $('#useDemoCard').onclick = () => { cNum.value = '5528 7900 0000 0008'; $('#cName').value = u.name.toUpperCase(); cExp.value = '12/30'; $('#cCvc').value = '123'; $('#cardErr').innerHTML = ''; $$('#modalBox .pay-box input').forEach(i => i.classList.remove('invalid')); };
   $('#payBtn').onclick = () => {
-    $('#payBtn').disabled = true; $('#payBtn').textContent = 'Processing…';
-    setTimeout(() => { closeModal(); completePurchase(m); }, 900);
+    const num = cNum.value.replace(/\s/g, ''), name = $('#cName').value.trim(), exp = cExp.value.trim(), cvc = $('#cCvc').value.trim();
+    const errs = [], bad = [];
+    if (!num || !name || !exp || !cvc) errs.push('Please fill in all card details.');
+    [['#cNum', num], ['#cName', name], ['#cExp', exp], ['#cCvc', cvc]].forEach(([id, v]) => { if (!v) bad.push(id); });
+    if (num && !(/^\d{16}$/.test(num) && luhn(num))) { errs.push('Card number is not valid.'); bad.push('#cNum'); }
+    if (exp) { const mm = +exp.slice(0, 2), yy = +exp.slice(3, 5), now = new Date(), cy = now.getFullYear() % 100, cm = now.getMonth() + 1;
+      if (!/^\d{2}\/\d{2}$/.test(exp) || mm < 1 || mm > 12) { errs.push('Expiry date must be in MM/YY format.'); bad.push('#cExp'); }
+      else if (yy < cy || (yy === cy && mm < cm)) { errs.push('This card has expired.'); bad.push('#cExp'); } }
+    if (cvc && !/^\d{3,4}$/.test(cvc)) { errs.push('CVC must be 3 or 4 digits.'); bad.push('#cCvc'); }
+    if (!errs.length && !DEMO_CARDS.includes(num)) { errs.push('Demo mode: please use the demo test card (button above). Real cards are not accepted.'); bad.push('#cNum'); }
+    $$('#modalBox .pay-box input').forEach(i => i.classList.toggle('invalid', bad.includes('#' + i.id)));
+    if (errs.length) { $('#cardErr').innerHTML = `<div class="error">${[...new Set(errs)].map(esc).join('<br>')}</div>`; return; }
+    // Step 2 – 3D Secure verification (simulated bank screen)
+    openModal(`<h2>3D Secure verification</h2>
+      <div class="pay-box"><div class="pay-head"><span>🏦 Your bank</span><span class="pay-brand">Amount: <b>${money(m.price)}</b></span></div>
+      <p style="margin-top:0">We sent a verification code to your phone ending in <b>•••• 09</b>.</p>
+      <div class="field"><label>Verification code</label><input type="text" id="otp" inputmode="numeric" maxlength="6" placeholder="Demo code: 123456"></div>
+      <p class="hint" style="margin:0">Demo: type <b>123456</b>. In the live version the bank sends this code by SMS.</p></div>
+      <div id="otpErr"></div>
+      <div class="modal-actions"><button class="btn secondary" data-close>Cancel</button><button class="btn" id="otpBtn">Confirm payment</button></div>`);
+    $('#otp').focus();
+    $('#otpBtn').onclick = () => {
+      const code = $('#otp').value.trim();
+      if (!code) { $('#otpErr').innerHTML = '<div class="error" style="margin-top:12px">Please enter the verification code.</div>'; return; }
+      if (code !== '123456') { $('#otpErr').innerHTML = '<div class="error" style="margin-top:12px">Wrong code. In this demo the code is 123456.</div>'; return; }
+      $('#otpBtn').disabled = true; $('#otpBtn').textContent = 'Processing…';
+      setTimeout(() => {
+        const orderNo = 'UN-' + Date.now().toString().slice(-8);
+        completePurchase(m, true);
+        // Step 3 – receipt
+        openModal(`<div style="text-align:center"><div style="font-size:44px">✅</div><h2>Payment successful</h2><p class="hint" style="margin-top:0">A confirmation was added to your notifications 🔔 (in the live version it is also e-mailed to ${esc(u.email)}).</p></div>
+          <div class="order-line"><span>Order no.</span><span>${orderNo}</span></div>
+          <div class="order-line"><span>Material</span><span style="text-align:right;max-width:60%">${esc(m.title)}</span></div>
+          <div class="order-line"><span>Amount paid</span><span>${money(m.price)}</span></div>
+          <div class="order-line"><span>Seller receives (${founding ? '100% – founding seller' : (100 - COMMISSION * 100) + '%'})</span><span>${money(m.price - commission)}</span></div>
+          <div class="order-line"><span>UniNotes commission (${founding ? '0%' : COMMISSION * 100 + '%'})</span><span>${commission ? money(commission) : '0 ₺'}</span></div>
+          <p class="hint" style="margin:10px 0 0">🛡️ Money-back guarantee: if the material does not match its description, you can request a refund from My Library within ${REFUND_DAYS} days.</p>
+          <div class="modal-actions"><button class="btn secondary" data-close>Close</button><a class="btn" href="#/library" data-close>Go to My Library</a></div>`);
+      }, 1200);
+    };
   };
 }
-function completePurchase(m){
+function completePurchase(m, quiet){
   const u = me();
   if (bought(u, m)) return;
-  const commission = +(m.price * COMMISSION).toFixed(2);
+  const commission = m.price ? commissionFor(m) : 0;
   db.purchases.push({id:uid('p'), materialId:m.id, buyerId:u.id, price:m.price, commission, date:new Date().toISOString()});
   notify(u.id, `Purchase confirmed: "${m.title}" is now in your library.`);
   if (m.price > 0) notify(m.sellerId, `Your material "${m.title}" was sold. You earned ${money(m.price - commission)}.`);
   else notify(m.sellerId, `${u.name} downloaded your free material "${m.title}".`);
   saveDB();
-  toast(m.price ? 'Payment successful! The file is in your library.' : 'Added to your library!');
+  if (!quiet) toast('Added to your library!');
   route();
 }
 
@@ -796,6 +1100,12 @@ function downloadMaterial(m){
   if (!(owns(u, m) || bought(u, m))) { toast('Please buy this material first.'); return; }
   let stored = null;
   if (m.file) { try { stored = localStorage.getItem(FILE_PREFIX + m.id); } catch (e) {} }
+  if (!stored && m.fileUrl) {
+    fetch(m.fileUrl).then(r => { if (!r.ok) throw 0; return r.blob(); })
+      .then(b => triggerDownload(b, slug(m.title).slice(0, 60) + '.pdf'))
+      .catch(() => toast('The file could not be downloaded. Please try again.'));
+    return;
+  }
   if (stored) {
     fetch(stored).then(r => r.blob()).then(b => triggerDownload(b, m.file.name));
     return;
@@ -813,16 +1123,35 @@ function downloadMaterial(m){
 /* ---------- LIBRARY ---------- */
 function renderLibrary(app){
   const u = me();
-  const mine = db.purchases.filter(p => p.buyerId === u.id).sort((a, b) => b.date.localeCompare(a.date));
+  const mine = db.purchases.filter(p => p.buyerId === u.id && !p.refunded).sort((a, b) => b.date.localeCompare(a.date));
   app.innerHTML = `<div class="container page-title"><h1>My Library</h1><p>Materials you bought or downloaded for free.</p></div>
   <div class="container" style="padding:20px 0 56px">
     ${mine.length ? `<div class="card">${mine.map(p => { const m = matById(p.materialId); if (!m) return '';
       return `<div class="lib-item"><div class="file-ic">PDF</div><div class="grow"><h4><a href="#/material/${m.id}">${esc(m.title)}</a></h4>
         <div class="hint" style="margin:0">${esc(m.code)} · ${esc(m.uni)} · bought ${fmtDate(p.date)} · ${money(p.price)}</div></div>
-        <button class="btn sm" data-dl="${m.id}">⬇ Download</button></div>`; }).join('')}</div>`
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-dl="${m.id}">⬇ Download</button>${p.price && (Date.now() - new Date(p.date)) < REFUND_DAYS * 864e5 ? `<button class="btn secondary sm" data-refund="${p.id}">Request refund</button>` : ''}</div></div>`; }).join('')}</div>`
       : emptyState('📚','Your library is empty','Materials you buy will appear here.','<a class="btn" href="#/browse">Browse materials</a>')}
+    <div class="section-head" style="margin-top:32px"><div><h2>Saved for later</h2><p>Materials you marked with ♡.</p></div></div>
+    ${(() => { const favs = (db.favorites || []).filter(f => f.userId === u.id).map(f => matById(f.materialId)).filter(m => m && visible(m)); return favs.length ? `<div class="grid">${favs.map(card).join('')}</div>` : '<p class="hint">Nothing saved yet. Use “♡ Save for later” on any material.</p>'; })()}
   </div>`;
   $$('[data-dl]').forEach(b => b.onclick = () => downloadMaterial(matById(b.dataset.dl)));
+  $$('[data-refund]').forEach(b => b.onclick = () => {
+    const p = db.purchases.find(x => x.id === b.dataset.refund), m = matById(p.materialId);
+    openModal(`<h2>Request a refund</h2><p class="hint" style="margin-top:0">${esc(m.title)} · ${money(p.price)}</p>
+      <form id="rfForm" novalidate><div id="rfErr"></div>
+        <div class="field"><label>Reason</label><select name="reason"><option value="">Choose a reason…</option><option>The material does not match its description</option><option>The file is unreadable or incomplete</option><option>Wrong course or wrong content</option><option>Other</option></select></div>
+        <div class="field"><label>Details</label><textarea name="note" maxlength="500" placeholder="Tell us briefly what was wrong"></textarea></div>
+        <p class="hint">Refunds are possible within ${REFUND_DAYS} days of purchase. After the refund, the material is removed from your library.</p>
+        <div class="modal-actions"><button type="button" class="btn secondary" data-close>Cancel</button><button class="btn">Request refund</button></div></form>`);
+    $('#rfForm').onsubmit = e => { e.preventDefault(); const f = e.target;
+      const errs = []; if (!f.reason.value) errs.push('Please choose a reason.'); if (!f.note.value.trim()) errs.push('Please add a short explanation.');
+      f.reason.classList.toggle('invalid', !f.reason.value); f.note.classList.toggle('invalid', !f.note.value.trim());
+      if (errs.length) { $('#rfErr').innerHTML = `<div class="error">${errs.join('<br>')}</div>`; return; }
+      p.refunded = true; p.refundReason = f.reason.value;
+      notify(u.id, `Refund approved: ${money(p.price)} for "${m.title}" will be returned to your card within 3–5 business days.`);
+      notify(m.sellerId, `A buyer requested a refund for "${m.title}" (${f.reason.value}). The sale was cancelled.`);
+      saveDB(); closeModal(); toast('Refund approved.'); route(); };
+  });
 }
 
 /* ---------- SELLER PROFILE ---------- */
@@ -834,7 +1163,7 @@ function renderSeller(app, id){
   const sales = db.purchases.filter(p => mats.some(m => m.id === p.materialId)).length;
   app.innerHTML = `<div class="container">
     <div class="card profile-head"><span class="avatar lg">${initials(s.name)}</span><div>
-      <h1>${esc(s.name)}</h1><div class="hint" style="margin:2px 0 6px">${esc(s.dept)} · ${esc(s.uni)} · member since ${fmtDate(s.joined)}</div>
+      <h1>${esc(s.name)}${vBadge(s)}</h1><div class="hint" style="margin:2px 0 6px">${esc(s.dept)} · ${esc(s.uni)} · member since ${fmtDate(s.joined)}</div>
       ${stars(sr.avg, true, sr.count)} <span class="hint">· ${mats.length} materials · ${sales} sales</span></div></div>
     <div class="section-head"><h2>Materials by ${esc(s.name.split(' ')[0])}</h2></div>
     <div class="grid" style="margin-bottom:56px">${mats.length ? mats.map(card).join('') : '<p class="hint">No materials yet.</p>'}</div>
@@ -851,7 +1180,7 @@ function renderDashboard(app){
   app.innerHTML = `<div class="container" style="padding-bottom:56px">
     <div class="card profile-head"><span class="avatar lg">${initials(u.name)}</span><div style="flex:1">
       <h1>${esc(u.name)}</h1><div class="hint" style="margin:2px 0 0">${esc(u.email)} · ${esc(u.dept)} · ${esc(u.uni)}</div></div>
-      <a class="btn secondary" href="#/seller/${u.id}">Public profile</a><button class="btn danger" id="logoutBtn">Log out</button></div>
+      ${u.role === 'moderator' ? '<a class="btn" href="#/moderation">Moderation panel</a>' : ''}<a class="btn secondary" href="#/seller/${u.id}">Public profile</a><button class="btn secondary" id="settingsBtn">⚙ Account settings</button><button class="btn danger" id="logoutBtn">Log out</button></div>
     <div class="tiles">
       <div class="card tile"><span>Materials uploaded</span><b>${mats.length}</b></div>
       <div class="card tile"><span>Total sales</span><b>${sales.length}</b></div>
@@ -865,12 +1194,36 @@ function renderDashboard(app){
       <td>${m.status === 'active' ? '<span class="badge ok">Published</span>' : m.status === 'pending' ? '<span class="badge warn">Pending approval</span>' : '<span class="badge warn">Under review</span>'}</td>
       <td><button class="btn danger sm" data-del="${m.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>`
       : emptyState('📤','No uploads yet','Share your notes and start earning.','<a class="btn" href="#/upload">Upload a material</a>')}
-    <div class="ai-soon" style="margin:0 0 28px">⭐ <b>UniNotes Premium – coming soon</b><br>Advanced search, AI-powered summaries and practice-question generation for subscribers.</div>
+    <div class="card" style="padding:18px;margin-bottom:16px"><b>🔔 Courses you follow</b><div class="hint" style="margin:2px 0 10px">You get a notification when a new material is published for these courses.</div>${(() => { const fl = (db.follows || []).filter(f => f.userId === u.id); return fl.length ? fl.map(f => `<span class="badge" style="margin:0 6px 6px 0;padding:5px 10px">${esc(f.code)} <button class="link-btn" data-unfollow="${esc(f.code)}" title="Unfollow" style="margin-left:4px">✕</button></span>`).join('') : '<span class="hint">You do not follow any course yet. Open a material and press “Follow”.</span>'; })()}</div>
+    <div class="ai-soon" style="margin:0 0 16px">⭐ <b>UniNotes Premium – coming soon</b><br>Advanced search, AI-powered summaries and practice-question generation for subscribers. <a href="#/premium">See plans</a></div>
+    <div class="card" style="padding:18px;margin-bottom:28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>Invite your classmates 🎓</b><div class="hint" style="margin:2px 0 0">Share your personal link. More students means more materials for everyone.</div></div><input type="text" id="inviteLink" readonly style="flex:1;min-width:220px" value="${esc(location.origin + location.pathname + '#/register?ref=' + u.id)}"><button class="btn secondary" id="copyInvite">Copy link</button></div>
+    <div class="card" style="padding:18px;margin-bottom:28px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><div><b>💸 Payouts</b><div class="hint" style="margin:2px 0 0">Available balance: <b>${money(Math.max(0, earned - (u.paidOut || 0))) === 'Free' ? '0 ₺' : money(Math.max(0, earned - (u.paidOut || 0)))}</b>${u.paidOut ? ' · already paid out: ' + money(u.paidOut) : ''}</div></div><button class="btn sm" id="payoutBtn">Request payout</button></div>
+      <div class="hint" style="margin:8px 0 0">Payout account: ${u.iban ? '<b>' + esc(u.iban.slice(0, 4) + ' •••• •••• ' + u.iban.slice(-4)) + '</b>' : 'not added yet'} · Payouts are sent to your bank account within 3 business days.</div></div>
     <div class="section-head" style="margin-top:12px"><h2>Recent sales</h2></div>
     ${sales.length ? `<div class="card table-card"><table><thead><tr><th>Date</th><th>Material</th><th>Price</th><th>Commission</th><th>You earned</th></tr></thead><tbody>
       ${sales.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).map(p => `<tr><td>${fmtDate(p.date)}</td><td>${esc(matById(p.materialId).title)}</td><td>${money(p.price)}</td><td>${p.price ? money(p.commission) : '–'}</td><td><b>${p.price ? money(p.price - p.commission) : '–'}</b></td></tr>`).join('')}
       </tbody></table></div>` : '<p class="hint">No sales yet.</p>'}
   </div>`;
+  $$('[data-unfollow]').forEach(b => b.onclick = () => { db.follows = db.follows.filter(f => !(f.userId === u.id && f.code === b.dataset.unfollow)); saveDB(); toast('Unfollowed ' + b.dataset.unfollow); route(); });
+  $('#copyInvite').onclick = () => { const v = $('#inviteLink').value; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Invite link copied!')).catch(() => { $('#inviteLink').select(); toast('Select the link and copy it.'); }); };
+  $('#settingsBtn').onclick = () => openSettings(u);
+  $('#payoutBtn').onclick = () => {
+    const bal = Math.round(Math.max(0, earned - (u.paidOut || 0)) * 100) / 100;
+    openModal(`<h2>Request payout</h2><p class="hint" style="margin-top:0">Available balance: <b>${bal ? money(bal) : '0 ₺'}</b> · minimum payout 50 ₺</p>
+      <form id="poForm" novalidate><div id="poErr"></div><div class="field"><label>IBAN</label><input type="text" name="iban" placeholder="TR00 0000 0000 0000 0000 0000 00" value="${esc(u.iban || '')}"></div>
+      <div class="field"><label>Account holder name</label><input type="text" name="holder" value="${esc(u.name)}"></div>
+      <div class="modal-actions"><button type="button" class="btn secondary" data-close>Cancel</button><button class="btn">Request payout</button></div></form>`);
+    $('#poForm').onsubmit = e => {
+      e.preventDefault(); const f = e.target, iban = f.iban.value.replace(/\s/g, '').toUpperCase(), msgs = [];
+      if (!iban || !f.holder.value.trim()) msgs.push('Please fill in all fields.');
+      else if (!/^TR\d{24}$/.test(iban)) msgs.push('Please enter a valid Turkish IBAN (TR followed by 24 digits).');
+      if (bal < 50) msgs.push('Your balance is below the 50 ₺ minimum payout.');
+      if (msgs.length) { $('#poErr').innerHTML = `<div class="error">${msgs.map(esc).join('<br>')}</div>`; return; }
+      u.iban = iban; u.paidOut = (u.paidOut || 0) + bal;
+      notify(u.id, `Payout of ${money(bal)} requested. It will reach your bank account within 3 business days.`);
+      saveDB(); closeModal(); toast('Payout requested!'); route();
+    };
+  };
   $('#logoutBtn').onclick = () => { db.currentUserId = null; saveDB(); toast('You have been logged out.'); go('#/'); };
   $$('[data-del]').forEach(b => b.onclick = () => {
     const m = matById(b.dataset.del);
@@ -885,25 +1238,27 @@ function renderDashboard(app){
 }
 
 /* ---------- UPLOAD ---------- */
-function renderUpload(app){
+function renderUpload(app, params){
   const u = me();
+  const reqId = params && params.get('req'); const rq = reqId && (db.requests || []).find(r => r.id === reqId);
   const dl = (id, arr) => `<datalist id="${id}">${arr.map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
   app.innerHTML = `<div class="container page-title" style="max-width:760px"><h1>Sell your study material</h1><p>Upload your original notes and earn ${100 - COMMISSION * 100}% of every sale.</p></div>
   <div class="container" style="padding-top:16px">
     <form class="card form-card" id="upForm" novalidate>
+      ${rq ? `<div class="demo-box">📌 You are answering a request for <b>${esc(rq.code)} – ${esc(rq.course)}</b> (${esc(rq.type)}). The student will be notified when your material is published.</div>` : ''}
       <div id="upErr"></div>
       <div class="field"><label>Title *</label><input type="text" name="title" maxlength="120" placeholder="e.g. Engineering Economics – Midterm Summary"></div>
       <div class="row2">
         <div class="field"><label>Material type *</label><select name="type">${TYPES.map(t => `<option>${t}</option>`).join('')}</select></div>
-        <div class="field"><label>Price (₺) *</label><input type="number" name="price" min="0" max="1000" step="1" value="40"><div class="hint">Set 0 to share for free.</div></div>
+        <div class="field"><label>Price (₺) *</label><input type="number" name="price" min="0" max="1000" step="1" value="40"><div class="hint" id="earnCalc"></div></div>
       </div>
       <div class="row2">
         <div class="field"><label>University *</label><input type="text" name="uni" list="uniList" value="${esc(u.uni)}">${dl('uniList', UNIS)}</div>
         <div class="field"><label>Department *</label><input type="text" name="dept" list="deptList" value="${esc(u.dept)}">${dl('deptList', DEPTS)}</div>
       </div>
       <div class="row2">
-        <div class="field"><label>Course code *</label><input type="text" name="code" maxlength="15" placeholder="e.g. IE201"></div>
-        <div class="field"><label>Course name *</label><input type="text" name="course" maxlength="80" placeholder="e.g. Engineering Economics"></div>
+        <div class="field"><label>Course code *</label><input type="text" name="code" maxlength="15" list="mcList" placeholder="e.g. IND4149190" value="${esc(params && params.get('code') || '')}">${courseDatalist('mcList')}<div class="hint">Medipol course codes fill in the course name, year and semester automatically.</div></div>
+        <div class="field"><label>Course name *</label><input type="text" name="course" maxlength="80" placeholder="e.g. Innovation and Entrepreneurship"></div>
       </div>
       <div class="row3">
         <div class="field"><label>Academic year *</label><select name="year"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></div>
@@ -922,15 +1277,21 @@ function renderUpload(app){
     </form>
   </div>`;
   const f = $('#upForm');
-  const togglePerm = () => $('#permRow').style.display = ['Past Exam','Solutions'].includes(f.type.value) ? 'flex' : 'none';
+  const togglePerm = () => $('#permRow').style.display = PERM_TYPES.includes(f.type.value) ? 'flex' : 'none';
   f.type.onchange = togglePerm;
+  bindCourseAutofill(f);
+  if (rq) { f.uni.value = rq.uni; f.dept.value = rq.dept; f.code.value = rq.code; f.course.value = rq.course; f.type.value = rq.type; togglePerm(); }
+  else if (f.code.value) f.code.dispatchEvent(new Event('input'));
+  const left = Math.max(0, FOUNDING_SALES - paidSalesOf(u.id));
+  const calc = () => { const pr = Math.max(0, Number(f.price.value) || 0); $('#earnCalc').innerHTML = pr ? `You earn <b>${money(pr * (1 - COMMISSION))}</b> per sale · UniNotes commission ${COMMISSION * 100}% (${money(pr * COMMISSION)})` + (left ? `<br>🚀 <b>Founding seller bonus:</b> your next ${left} paid sale${left > 1 ? 's are' : ' is'} commission-free – you keep 100%.` : '') : 'Free material – shared with everyone at no cost.'; };
+  f.price.oninput = calc; calc();
   f.onsubmit = async e => {
     e.preventDefault();
     const errs = [];
     const v = k => f[k].value.trim();
     ['title','uni','dept','code','course','desc'].forEach(k => { if (!v(k)) errs.push(k); });
     const price = Number(f.price.value), pages = Number(f.pages.value);
-    const needPerm = ['Past Exam','Solutions'].includes(f.type.value);
+    const needPerm = PERM_TYPES.includes(f.type.value);
     const msgs = [];
     if (errs.length) msgs.push('Please fill in all required fields (*).');
     if (!(price >= 0 && price <= 1000)) msgs.push('Price must be between 0 and 1000 ₺.');
@@ -939,6 +1300,8 @@ function renderUpload(app){
     if (needPerm && !f.permitted.checked) msgs.push('Past exams and solutions can only be shared when the instructor or department permits it.');
     const file = f.file.files[0];
     if (file && !/\.pdf$/i.test(file.name)) msgs.push('Only PDF files are accepted.');
+    ['title','uni','dept','code','course','desc'].forEach(k => f[k].classList.toggle('invalid', errs.includes(k)));
+    f.price.classList.toggle('invalid', !(price >= 0 && price <= 1000)); f.pages.classList.toggle('invalid', !(pages >= 1 && pages <= 500));
     if (msgs.length) { $('#upErr').innerHTML = `<div class="error">${msgs.map(esc).join('<br>')}</div>`; window.scrollTo(0, 0); return; }
 
     const m = {id:uid('m'), title:v('title'), type:f.type.value, uni:v('uni'), dept:v('dept'), code:v('code').toUpperCase(), course:v('course'),
@@ -956,6 +1319,7 @@ function renderUpload(app){
       } else fileNote = ' (file is larger than the demo limit – a generated PDF will be used)';
     }
     db.materials.push(m);
+    if (rq) { rq.status = 'fulfilled'; rq.materialId = m.id; notify(rq.userId, `Your request for ${rq.code} was answered: "${m.title}" is being reviewed and will be published soon.`); }
     notify(u.id, `We received "${m.title}". It is being checked by our content review process.`);
     saveDB();
     toast('Material submitted for review!' + fileNote);
@@ -969,20 +1333,33 @@ function afterLogin(params){ const next = params.get('next'); go(next && next.st
 function renderLogin(app, params){
   app.innerHTML = `<div class="container"><form class="card auth-card" id="loginForm">
     <h1>Welcome back</h1><p class="hint" style="margin:0 0 20px">Log in to buy, sell and download materials.</p>
-    <div class="demo-box">👋 <b>Demo account:</b> demo@uninotes.app · password <b>demo123</b><br><button type="button" class="btn sm" id="demoBtn" style="margin-top:8px">Log in with demo account</button></div>
+    <div class="demo-box">👋 <b>Demo account:</b> demo@std.medipol.edu.tr · password <b>demo123</b><br><button type="button" class="btn sm" id="demoBtn" style="margin-top:8px">Log in with demo account</button></div>
     <div id="loginErr"></div>
     <div class="field"><label>University e-mail</label><input type="email" name="email" autocomplete="email"></div>
     <div class="field"><label>Password</label><input type="password" name="pw" autocomplete="current-password"></div>
+    <div style="text-align:right;margin:-6px 0 14px"><button type="button" class="link-btn" id="forgotBtn" style="text-decoration:none;color:var(--primary);font-size:14px">Forgot password?</button></div>
     <button class="btn block">Log in</button>
     <p class="hint" style="text-align:center;margin-top:16px">No account yet? <a href="#/register${params.get('next') ? '?next=' + encodeURIComponent(params.get('next')) : ''}">Sign up</a></p>
   </form></div>`;
   const login = (email, pw) => {
+    if (!email || !pw) { $('#loginErr').innerHTML = '<div class="error">Please enter your e-mail and password.</div>'; return; }
     const usr = db.users.find(x => x.email.toLowerCase() === email.toLowerCase());
     if (!usr || usr.pw !== hashPw(pw)) { $('#loginErr').innerHTML = '<div class="error">E-mail or password is incorrect.</div>'; return; }
     db.currentUserId = usr.id; saveDB(); toast(`Welcome back, ${usr.name.split(' ')[0]}!`); afterLogin(params);
   };
   $('#loginForm').onsubmit = e => { e.preventDefault(); login(e.target.email.value.trim(), e.target.pw.value); };
-  $('#demoBtn').onclick = () => login('demo@uninotes.app', 'demo123');
+  $('#forgotBtn').onclick = () => {
+    openModal(`<h2>Reset your password</h2><p class="hint" style="margin-top:0">Enter the e-mail you registered with. We will send you a reset link.</p>
+      <form id="fpForm" novalidate><div id="fpErr"></div><div class="field"><label>E-mail</label><input type="email" name="email"></div>
+      <div class="modal-actions"><button type="button" class="btn secondary" data-close>Cancel</button><button class="btn">Send reset link</button></div></form>`);
+    $('#fpForm').onsubmit = e => { e.preventDefault(); const em = e.target.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $('#fpErr').innerHTML = '<div class="error">Please enter a valid e-mail address.</div>'; return; }
+      openModal(`<div style="text-align:center"><div style="font-size:40px">✉️</div><h2>Check your inbox</h2></div>
+        <p>In the live version, a password reset link is sent to <b>${esc(em)}</b> by our e-mail service provider.</p>
+        <div class="pay-demo" style="margin-top:0">🧪 <b>Demo mode:</b> this demo website has no e-mail server, so no real e-mail is sent. You can log in with the demo account (demo@std.medipol.edu.tr · demo123).</div>
+        <div class="modal-actions"><button class="btn" data-close>OK</button></div>`); };
+  };
+  $('#demoBtn').onclick = () => login('demo@std.medipol.edu.tr', 'demo123');
 }
 function renderRegister(app, params){
   const dl = (id, arr) => `<datalist id="${id}">${arr.map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
@@ -991,12 +1368,12 @@ function renderRegister(app, params){
     <div id="regErr"></div>
     <div class="field"><label>Full name</label><input type="text" name="name" autocomplete="name"></div>
     <div class="row2">
-      <div class="field"><label>University e-mail</label><input type="email" name="email" placeholder="name@university.edu.tr"></div>
+      <div class="field"><label>University e-mail</label><input type="email" name="email" placeholder="name@university.edu.tr"><div class="hint">Use your .edu.tr address to get a ✓ Verified student badge.</div></div>
       <div class="field"><label>Student ID</label><input type="text" name="sid" maxlength="15"></div>
     </div>
     <div class="field"><label>University</label><input type="text" name="uni" list="uniL">${dl('uniL', UNIS)}</div>
     <div class="field"><label>Department</label><input type="text" name="dept" list="deptL">${dl('deptL', DEPTS)}</div>
-    <div class="field"><label>Password</label><input type="password" name="pw" autocomplete="new-password"><div class="hint">At least 6 characters.</div></div>
+    <div class="field"><label>Password</label><input type="password" name="pw" autocomplete="new-password"><div class="hint">At least 6 characters, with at least one letter and one number.</div></div>
     <label class="check"><input type="checkbox" name="terms"> <span>I accept the terms of use and the <a href="#" id="polLink2">academic integrity policy</a>.</span></label>
     <button class="btn block">Create account</button>
     <p class="hint" style="text-align:center;margin-top:16px">Already have an account? <a href="#/login">Log in</a></p>
@@ -1007,7 +1384,7 @@ function renderRegister(app, params){
     const f = e.target, v = k => f[k].value.trim(), msgs = [];
     if (!v('name') || !v('email') || !v('sid') || !v('uni') || !v('dept') || !f.pw.value) msgs.push('Please fill in all fields.');
     if (v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) msgs.push('Please enter a valid e-mail address.');
-    if (f.pw.value && f.pw.value.length < 6) msgs.push('Password must be at least 6 characters.');
+    if (f.pw.value && (f.pw.value.length < 6 || !/[a-zA-Z]/.test(f.pw.value) || !/\d/.test(f.pw.value))) msgs.push('Password must be at least 6 characters and contain a letter and a number.');
     if (db.users.some(x => x.email.toLowerCase() === v('email').toLowerCase())) msgs.push('An account with this e-mail already exists.');
     if (!f.terms.checked) msgs.push('Please accept the terms and the academic integrity policy.');
     if (msgs.length) { $('#regErr').innerHTML = `<div class="error">${msgs.map(esc).join('<br>')}</div>`; return; }
@@ -1016,6 +1393,370 @@ function renderRegister(app, params){
     notify(usr.id, 'Welcome to UniNotes! Upload your first material to start earning.');
     saveDB(); toast('Account created – welcome to UniNotes!'); afterLogin(params);
   };
+}
+
+/* ---------- ACCOUNT SETTINGS ---------- */
+function openSettings(u){
+  openModal(`<h2>Account settings</h2>
+    <form id="profForm" novalidate><div id="profErr"></div>
+      <div class="field"><label>Full name</label><input type="text" name="name" value="${esc(u.name)}"></div>
+      <div class="row2"><div class="field"><label>University</label><input type="text" name="uni" value="${esc(u.uni)}"></div><div class="field"><label>Department</label><input type="text" name="dept" value="${esc(u.dept)}"></div></div>
+      <button class="btn block">Save profile</button></form>
+    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+    <form id="pwForm" novalidate><b>Change password</b><div id="pwErr" style="margin-top:8px"></div>
+      <div class="field" style="margin-top:8px"><label>Current password</label><input type="password" name="cur" autocomplete="current-password"></div>
+      <div class="row2"><div class="field"><label>New password</label><input type="password" name="np" autocomplete="new-password"></div><div class="field"><label>Repeat new password</label><input type="password" name="np2" autocomplete="new-password"></div></div>
+      <button class="btn secondary block">Change password</button></form>
+    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Delete account</b><div class="hint" style="margin:0">Your personal data is deleted under KVKK. This cannot be undone.</div></div><button class="btn danger sm" id="delAcc">Delete</button></div>
+    <div class="modal-actions"><button class="btn secondary" data-close>Close</button></div>`);
+  $('#profForm').onsubmit = e => { e.preventDefault(); const f = e.target;
+    if (!f.name.value.trim() || !f.uni.value.trim() || !f.dept.value.trim()) { $('#profErr').innerHTML = '<div class="error">Please fill in all fields.</div>'; return; }
+    u.name = f.name.value.trim(); u.uni = f.uni.value.trim(); u.dept = f.dept.value.trim(); saveDB(); closeModal(); toast('Profile updated.'); route(); };
+  $('#pwForm').onsubmit = e => { e.preventDefault(); const f = e.target, msgs = [];
+    if (!f.cur.value || !f.np.value || !f.np2.value) msgs.push('Please fill in all password fields.');
+    else { if (hashPw(f.cur.value) !== u.pw) msgs.push('Current password is incorrect.');
+      if (f.np.value.length < 6 || !/[a-zA-Z]/.test(f.np.value) || !/\d/.test(f.np.value)) msgs.push('New password must be at least 6 characters and contain a letter and a number.');
+      if (f.np.value !== f.np2.value) msgs.push('New passwords do not match.'); }
+    if (msgs.length) { $('#pwErr').innerHTML = `<div class="error">${msgs.map(esc).join('<br>')}</div>`; return; }
+    u.pw = hashPw(f.np.value); saveDB(); closeModal(); toast('Password changed.'); };
+  $('#delAcc').onclick = () => {
+    openModal(`<h2>Delete your account?</h2><p>All your personal data, uploads and purchases in this browser will be deleted. Type <b>DELETE</b> to confirm.</p><div id="delErr"></div><input type="text" id="delTxt">
+      <div class="modal-actions"><button class="btn secondary" data-close>Cancel</button><button class="btn danger" id="delGo">Delete account</button></div>`);
+    $('#delGo').onclick = () => { if ($('#delTxt').value.trim() !== 'DELETE') { $('#delErr').innerHTML = '<div class="error">Please type DELETE to confirm.</div>'; return; }
+      db.materials = db.materials.filter(m => m.sellerId !== u.id); db.users = db.users.filter(x => x.id !== u.id); db.currentUserId = null; saveDB(); closeModal(); toast('Your account was deleted.'); go('#/'); };
+  };
+}
+
+/* ---------- REQUESTS BOARD ---------- */
+
+/* ---------- AI STUDY TOOLS (preview of a planned Premium feature) ----------
+   Example outputs written for the demo materials. In the live version an AI service will generate
+   them from each eligible material, only when its owner allows it. */
+const AI_PREVIEW = {
+  m1:{s:'Engineering economics compares alternatives by moving all cash flows to the same point in time with an interest rate.', k:['Time value of money: F = P(1+i)^n','Uniform series and the A/P factor','Present worth vs. annual worth comparison','IRR and incremental analysis'], q:[['A loan of 10,000 TL is repaid in one payment after 2 years at 10%. How much is paid?','F = 10,000 × 1.1² = 12,100 TL.'],['What is the effective annual rate of 12% compounded monthly?','(1 + 0.12/12)^12 − 1 ≈ 12.68%.'],['Why is incremental analysis needed when comparing alternatives by IRR?','The alternative with the highest IRR is not always best; you must check whether the extra investment earns at least the MARR.']]},
+  m2:{s:'Linear programming problems are modelled with decision variables, an objective and constraints, and solved with the simplex method; duality gives shadow prices.', k:['LP modelling','Simplex tableau: entering and leaving variables','Ratio test','Dual problem and shadow prices'], q:[['How is the entering variable chosen in a maximisation simplex tableau?','The variable with the most negative coefficient in row 0.'],['What does the ratio test decide?','Which basic variable leaves the basis: the smallest non-negative ratio RHS / pivot column.'],['What does a shadow price of 2 for a resource mean?','One more unit of that resource increases the optimal objective by 2 (within the allowable range).']]},
+  m3:{s:'The notes introduce probability rules, conditional probability and the most common discrete and continuous random variables.', k:['Addition rule','Conditional probability and Bayes\' theorem','Binomial and Poisson distributions','Normal and exponential distributions'], q:[['P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. Find P(A ∪ B).','0.5 + 0.4 − 0.2 = 0.7.'],['X ~ Binomial(n = 4, p = 0.5). Find P(X = 2).','C(4,2) × 0.5⁴ = 6/16 = 0.375.'],['What is the mean of an exponential distribution with rate λ = 2?','1/λ = 0.5.']]},
+  m4:{s:'A guide to the main data structures, their operation costs and the typical exam questions on trees, heaps and hashing.', k:['Big-O of common operations','Stacks (LIFO) and queues (FIFO)','BST deletion – three cases','Heaps and hash tables'], q:[['What is the time to search an unsorted linked list?','O(n).'],['How is a node with two children deleted from a BST?','Replace it with its in-order successor (or predecessor), then delete that node.'],['How long does build-heap take?','O(n).']]},
+  m5:{s:'A practice midterm on recurrences, sorting and heaps with full solutions.', k:['Master Theorem','Quicksort partition','Heap construction','Asymptotic notation'], q:[['Solve T(n) = 4T(n/2) + n.','a = 4, b = 2, n^log₂4 = n² dominates → Θ(n²).'],['What is the worst case of quicksort and when does it happen?','O(n²), e.g. when the pivot is always the smallest or largest element.'],['Is merge sort stable?','Yes, if equal elements are taken from the left half first.']]},
+  m6:{s:'Chapter summaries of introductory microeconomics: markets, elasticity, consumer choice, production and costs.', k:['Market equilibrium','Price elasticity of demand','Consumer optimum: MRS = Px / Py','Cost curves: MC crosses ATC at its minimum'], q:[['Price rises 10% and quantity falls 20%. What is the elasticity?','−20% / 10% = −2 → elastic.'],['What happens to equilibrium when demand rises and supply is unchanged?','Price and quantity both rise.'],['Why does MC cross ATC at its minimum?','When MC < ATC it pulls the average down; when MC > ATC it pulls it up.']]},
+  m7:{s:'Formulas and worked examples for OLS regression, hypothesis tests and common diagnostics.', k:['OLS estimator','Gauss–Markov assumptions','t-test for a coefficient','Heteroskedasticity and robust errors'], q:[['b = 0.8, se(b) = 0.2. Is b significant at 5%?','t = 4 > 1.96 → yes.'],['What does adjusted R² penalise?','Adding variables that do not improve the model.'],['Which test checks for heteroskedasticity?','The White test (or Breusch–Pagan).']]},
+  m8:{s:'Key marketing frameworks with model answers for the final.', k:['The 4Ps','STP: segmentation, targeting, positioning','Consumer decision process','Product life cycle'], q:[['Name the 4Ps.','Product, Price, Place, Promotion.'],['What comes after segmentation in STP?','Targeting, then positioning.'],['Which stage of the product life cycle has the highest sales?','Maturity.']]},
+  m9:{s:'Practice questions on journal entries, adjustments, trial balance and depreciation, each with the reasoning behind the answer.', k:['Double-entry bookkeeping','Adjusting entries','Trial balance','Straight-line depreciation'], q:[['Equipment is bought for 20,000 TL cash. Record it.','Dr Equipment 20,000 / Cr Cash 20,000.'],['Annual depreciation: cost 50,000, salvage 10,000, life 5 years?','(50,000 − 10,000) / 5 = 8,000 TL.'],['Why are adjusting entries made?','To record revenues and expenses in the period they belong to.']]},
+  m10:{s:'Lecture notes on forecasting, aggregate planning, MRP and inventory models with numerical examples.', k:['Exponential smoothing','Chase vs. level strategy','MRP net requirements','EOQ'], q:[['D = 1,000, S = 50, H = 4. Find the EOQ.','√(2 × 1,000 × 50 / 4) = √25,000 ≈ 158 units.'],['F(t) = 100, D(t) = 120, α = 0.2. Find F(t+1).','0.2 × 120 + 0.8 × 100 = 104.'],['What is a chase strategy?','Production follows demand each period, with hiring and firing instead of inventory.']]},
+  m11:{s:'A one-page summary of the most used linear algebra results.', k:['Row reduction','Determinants','Eigenvalues','Rank–nullity theorem'], q:[['A is 3×3 with det(A) = 2. Find det(2A).','2³ × 2 = 16.'],['A 4×6 matrix has rank 3. What is its nullity?','6 − 3 = 3.'],['How are eigenvalues found?','Solve det(A − λI) = 0.']]},
+  m12:{s:'A Calculus I practice final on limits, derivatives, integration by parts and areas.', k:['Standard limits','Product rule','Integration by parts','Area between curves'], q:[['lim x→0 sin(5x)/x = ?','5.'],['d/dx (x ln x) = ?','ln x + 1.'],['Area between y = x and y = x² on [0, 1]?','∫(x − x²)dx = 1/2 − 1/3 = 1/6.']]},
+  m13:{s:'Innovation turns new ideas into value. The course shows how to find and test an opportunity, describe it with the Business Model Canvas, size the market and pitch it.', k:['Invention vs. innovation','Business Model Canvas – 9 blocks','Lean startup and MVP','TAM, SAM, SOM'], q:[['What is disruptive innovation?','A simpler, cheaper offer for overlooked customers that later moves up-market.'],['Which BMC block answers "Who helps us?"','Key Partners.'],['What do you do after measuring an MVP?','Learn and decide to persevere or pivot.']]},
+  m14:{s:'Exam-style questions on innovation, the BMC, MVPs, market size and intellectual property.', k:['Invention vs. innovation','Customer Segments vs. Revenue Streams','MVP','SOM calculation'], q:[['SAM is 200,000 students and the expected share is 5%. What is the SOM?','10,000 students.'],['Give an example of a key resource for a note-sharing platform.','The website and database, or the materials uploaded by students.'],['Is a 15% commission a cost or a revenue stream for the platform?','A revenue stream.']]},
+  m15:{s:'SQL practice with SELECT, GROUP BY, HAVING and JOINs, plus a normalisation question.', k:['Filtering with WHERE','Aggregation with GROUP BY','HAVING vs. WHERE','Partial dependency and 2NF'], q:[['What is the difference between WHERE and HAVING?','WHERE filters rows before grouping; HAVING filters groups after aggregation.'],['Which join returns only matching rows from both tables?','INNER JOIN.'],['When is a table not in 2NF?','When a non-key attribute depends on only part of a composite key.']]},
+  m16:{s:'Operating systems basics: processes, scheduling, synchronisation, deadlocks and memory.', k:['Process states','FCFS, SJF, Round Robin','Semaphores and mutexes','Four deadlock conditions'], q:[['Which scheduling algorithm gives the minimum average waiting time?','SJF (shortest job first).'],['Name the four necessary conditions for deadlock.','Mutual exclusion, hold and wait, no preemption, circular wait.'],['What does aging solve?','Starvation in priority scheduling.']]},
+  m17:{s:'Statistical process control with control charts, process capability and Six Sigma.', k:['Common vs. special causes','X̄ and R charts','p and c charts','Cp and Cpk'], q:[['USL = 56, LSL = 44, σ = 1.5. Find Cp.','12 / 9 ≈ 1.33.'],['Which chart is used for the number of defects per unit?','The c-chart.'],['What are the five DMAIC steps?','Define, Measure, Analyse, Improve, Control.']]},
+  m18:{s:'How to build, feed and analyse a discrete-event simulation model in Arena.', k:['Create, Process, Decide, Dispose','Input analysis','Replications and confidence intervals','Warm-up period'], q:[['Which module models a server that customers wait for?','Process (seize – delay – release).'],['Why run several replications?','One run is random; replications give a mean and a confidence interval.'],['λ = 8/h, μ = 10/h in M/M/1. Find ρ.','0.8.']]},
+  m19:{s:'Core ideas of game theory: dominance, Nash equilibrium, mixed strategies and backward induction.', k:['Dominated strategies','Nash equilibrium','Mixed strategies','Backward induction'], q:[['Why is (Defect, Defect) the equilibrium in the prisoner\'s dilemma?','Defect is the best reply to every move of the other player.'],['Does every finite game have a Nash equilibrium?','Yes, at least one in mixed strategies (Nash, 1950).'],['What does backward induction remove?','Non-credible threats.']]},
+};
+function showAiPreview(m){
+  const a = AI_PREVIEW[m.id];
+  const body = a ? `
+    <h3 style="margin:14px 0 6px">Summary</h3><p style="margin:0">${esc(a.s)}</p>
+    <h3 style="margin:16px 0 6px">Key concepts</h3><ul style="margin:0;padding-left:20px">${a.k.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3 style="margin:16px 0 6px">Practice questions</h3>
+    ${a.q.map(([q, ans], i) => `<div class="ai-q"><b>Q${i + 1}.</b> ${esc(q)}<details><summary>Show answer</summary>${esc(ans)}</details></div>`).join('')}`
+    : `<p>AI tools will process this material after it is published and its owner allows it. You will then see a summary, the key concepts and practice questions here.</p>`;
+  openModal(`<h2>✨ AI study tools <span class="badge warn" style="vertical-align:middle">Preview</span></h2>
+    <p class="hint" style="margin:0">${esc(m.title)}</p>
+    <div class="demo-box" style="margin-top:12px">This is an <b>example output</b> showing how the planned Premium feature will work. In the live version, an AI service will generate it from each eligible material – only when its owner allows it.</div>
+    ${body}
+    <div class="modal-actions"><a class="btn secondary" href="#/premium" data-close>See Premium</a><button class="btn" data-close>Close</button></div>`);
+}
+
+/* ---------- MEDIPOL COURSE CATALOGUE ---------- */
+function renderCourses(app, params){
+  const depts = Object.keys(MEDIPOL);
+  const dept = depts.includes(params.get('dept')) ? params.get('dept') : depts[0];
+  const q = (params.get('q') || '').trim().toLowerCase();
+  const active = db.materials.filter(visible);
+  const countFor = code => active.filter(m => m.code === code).length;
+  const followed = code => { const u = me(); return !!(u && (db.follows || []).some(f => f.userId === u.id && f.code === code)); };
+  const list = MEDIPOL_ALL.filter(c => c.dept === dept && (!q || (c.code + ' ' + c.name).toLowerCase().includes(q)));
+  const groups = [];
+  for (let y = 1; y <= 4; y++) for (const sem of ['Fall','Spring']) { const g = list.filter(c => c.year === y && c.sem === sem); if (g.length) groups.push({y, sem, g}); }
+  const row = c => { const n = countFor(c.code), feat = FEATURED_CODES.includes(c.code); return `<tr class="${feat ? 'feat' : ''}">
+      <td><b>${c.code}</b></td>
+      <td>${esc(c.name)} ${feat ? '<span class="badge ok">⭐ Featured</span>' : ''}</td>
+      <td class="hide-sm">${c.req ? 'Required' : 'Elective'}</td>
+      <td>${n ? `<a href="#/browse?code=${c.code}">${n} material${n > 1 ? 's' : ''}</a>` : '<span class="hint">No materials yet</span>'}</td>
+      <td class="acts">${n ? '' : `<a class="btn secondary sm" href="#/requests?code=${c.code}">Request</a> `}<a class="btn sm" href="#/upload?code=${c.code}">Sell notes</a>
+        <button class="btn ghost sm" data-follow="${c.code}" title="Get a notification when new material is published">${followed(c.code) ? '✓ Following' : '🔔 Follow'}</button></td></tr>`; };
+  app.innerHTML = `<div class="container page-title"><h1>Medipol course catalogue</h1>
+    <p>Every course in the Industrial Engineering and Computer Engineering programmes (English) of Istanbul Medipol University, with the official course codes. Pick a course to see its materials, ask for one, or sell your own notes.</p></div>
+  <div class="container" style="padding-top:16px">
+    <div class="card form-card" style="max-width:none">
+      <div class="ctabs">${depts.map(d => `<a class="${d === dept ? 'on' : ''}" href="#/courses?dept=${encodeURIComponent(d)}">${esc(d)} (${MEDIPOL[d].length})</a>`).join('')}</div>
+      <form id="cSearch" style="display:flex;gap:8px;margin-bottom:20px"><input type="search" name="q" value="${esc(params.get('q') || '')}" placeholder="Search a course code or name, e.g. Innovation" style="flex:1"><button class="btn">Search</button></form>
+      ${groups.length ? groups.map(({y, sem, g}) => `<div class="term-block"><h3>Year ${y} · ${sem}</h3>
+        <table class="ctable"><thead><tr><th>Code</th><th>Course</th><th class="hide-sm">Type</th><th>Materials</th><th></th></tr></thead><tbody>${g.map(row).join('')}</tbody></table></div>`).join('')
+        : emptyState('🔎', 'No course found', 'Try another code or name.', '')}
+      <p class="hint" style="margin-top:8px">Course list: <a href="${MEDIPOL_SOURCE}" target="_blank" rel="noopener">Istanbul Medipol University – SENS course catalogue</a>. Students of other universities can type their own course codes when they upload.</p>
+    </div>
+  </div>`;
+  $('#cSearch').onsubmit = e => { e.preventDefault(); go('#/courses?dept=' + encodeURIComponent(dept) + '&q=' + encodeURIComponent(e.target.q.value.trim())); };
+  $$('[data-follow]').forEach(b => b.onclick = () => {
+    const u = me(); if (!u) { go('#/login?next=' + encodeURIComponent(location.hash)); return; }
+    const code = b.dataset.follow; db.follows = db.follows || [];
+    const i = db.follows.findIndex(f => f.userId === u.id && f.code === code);
+    if (i >= 0) { db.follows.splice(i, 1); toast('Unfollowed ' + code); } else { db.follows.push({userId:u.id, code}); toast('Following ' + code + ' – you will be notified about new materials.'); }
+    saveDB(); b.textContent = i >= 0 ? '🔔 Follow' : '✓ Following';
+  });
+}
+
+function renderRequests(app, params){
+  const u = me();
+  const dl = (id, arr) => `<datalist id="${id}">${arr.map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
+  const list = (db.requests || []).slice().sort((a, b) => (a.status === 'open' ? 0 : 1) - (b.status === 'open' ? 0 : 1) || b.date.localeCompare(a.date));
+  app.innerHTML = `<div class="container page-title"><h1>Material requests</h1><p>Can't find what you need? Ask for it. Sellers see the demand and create the material.</p></div>
+  <div class="container browse" style="grid-template-columns:1fr 340px">
+    <div class="card">${list.length ? list.map(r => { const ru = userById(r.userId); const done = r.status !== 'open'; return `<div class="req"><span class="avatar">${initials(ru.name)}</span><div class="grow">
+      <div>${typeBadge(r.type)} ${done ? '<span class="badge ok">✓ Answered</span>' : '<span class="badge warn">Open</span>'}</div>
+      <h4>${esc(r.code)} – ${esc(r.course)}</h4><div class="hint" style="margin:0 0 6px">${esc(r.uni)} · ${esc(r.dept)} · asked by ${esc(ru.name)} on ${fmtDate(r.date)}</div>
+      <p style="margin:0">${esc(r.note)}</p></div>
+      <div>${done ? (r.materialId && matById(r.materialId) ? `<a class="btn secondary sm" href="#/material/${r.materialId}">View</a>` : '') : (u && u.id === r.userId ? '<span class="hint">Your request</span>' : `<a class="btn sm" href="#/upload?req=${r.id}">I can upload this</a>`)}</div></div>`; }).join('') : '<div class="empty">No requests yet.</div>'}</div>
+    <form class="card filters" id="reqForm"><h4>Post a request</h4>
+      <div class="field"><label>Course code</label><input type="text" name="code" required maxlength="15" list="mcList2" placeholder="e.g. IND4149190">${courseDatalist('mcList2')}</div>
+      <div class="field"><label>Course name</label><input type="text" name="course" required maxlength="80"></div>
+      <div class="field"><label>University</label><input type="text" name="uni" list="ruL" required value="${u ? esc(u.uni) : ''}">${dl('ruL', UNIS)}</div>
+      <div class="field"><label>Department</label><input type="text" name="dept" list="rdL" required value="${u ? esc(u.dept) : ''}">${dl('rdL', DEPTS)}</div>
+      <div class="field"><label>Material type</label><select name="type">${TYPES.map(t => `<option>${t}</option>`).join('')}</select></div>
+      <div class="field"><label>What exactly do you need?</label><textarea name="note" required maxlength="400"></textarea></div>
+      <button class="btn block">Post request</button></form>
+  </div>`;
+  bindCourseAutofill($('#reqForm'));
+  const pc = params && params.get('code'); if (pc) { $('#reqForm').code.value = pc; $('#reqForm').code.dispatchEvent(new Event('input')); }
+  $('#reqForm').onsubmit = e => {
+    e.preventDefault();
+    if (!me()) { go('#/login?next=' + encodeURIComponent('#/requests')); return; }
+    const f = e.target, v = k => f[k].value.trim();
+    if (!v('code') || !v('course') || !v('uni') || !v('dept') || !v('note')) { toast('Please fill in all fields.'); return; }
+    (db.requests = db.requests || []).push({id:uid('q'), userId:me().id, uni:v('uni'), dept:v('dept'), code:v('code').toUpperCase(), course:v('course'), type:f.type.value, note:v('note'), date:new Date().toISOString(), status:'open'});
+    notify(me().id, `Your request for ${v('code').toUpperCase()} was posted. We will notify you when someone answers it.`);
+    saveDB(); toast('Request posted!'); route();
+  };
+}
+
+/* ---------- BUSINESS MODEL (project page, linked from the footer) ---------- */
+function renderBusiness(app){
+  app.innerHTML = `<div class="container page-title"><h1>Our business model</h1><p>How UniNotes creates value, reaches students and stays sustainable – based on our Business Model Canvas (SPARK – Group 20).</p></div>
+  <div class="container" style="padding:20px 0 56px">
+    <div class="card" style="padding:26px;margin-bottom:20px"><h2 style="margin-top:0">Market</h2>
+      <p style="margin:0">Türkiye has <b>6.3 million students</b> in <b>208 higher-education institutions</b> (YÖK, Yükseköğretim İstatistikleri 2025–2026). UniNotes starts with undergraduate students in Istanbul and grows university by university, course by course.</p></div>
+    <div class="card" style="padding:26px;margin-bottom:20px">
+      <h2 style="margin-top:0">How we compare</h2>
+      <div class="table-card" style="margin:0"><table>
+        <thead><tr><th></th><th>UniNotes</th><th>Studocu</th><th>Course Hero</th><th>Messaging groups</th><th>Copy-shop notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>How buyers get access</b></td><td>Free materials + pay per material</td><td>Free part + Premium subscription</td><td>Subscription or earned unlocks</td><td>Free, if you are in the group</td><td>Pay per printed copy</td></tr>
+          <tr><td><b>What student uploaders get</b></td><td><b>${100 - COMMISSION * 100}% of each sale in cash</b></td><td>Days of Premium access</td><td>Unlocks</td><td>Nothing</td><td>Nothing – the shop keeps the income</td></tr>
+          <tr><td><b>Organised by university and course</b></td><td>✓ university, department, course, term</td><td>✓ global</td><td>✓ global, US-focused</td><td>✗ scattered messages</td><td>✗</td></tr>
+          <tr><td><b>Preview, ratings and reports</b></td><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr>
+          <tr><td><b>Past exams with sharing permission</b></td><td>✓ permission check + badge</td><td>–</td><td>–</td><td>✗</td><td>✗</td></tr>
+          <tr><td><b>Request board for missing materials</b></td><td>✓</td><td>–</td><td>–</td><td>✗</td><td>✗</td></tr>
+        </tbody></table></div>
+      <p class="hint" style="margin:12px 0 0">Sources: Studocu Help Center (“How does Studocu work?”); Course Hero (Wikipedia, learn.org). Checked December 2026. “–” means not a highlighted feature of that service.</p>
+    </div>
+    <div class="plans" style="margin-bottom:20px">
+      <div class="card plan"><h3>💳 How UniNotes earns money</h3><ul>
+        <li><b>Commission on successful sales</b> – ${COMMISSION * 100}% of each sale (e.g. 15 ₺ of a 100 ₺ sale); the seller keeps ${100 - COMMISSION * 100}%. Founding sellers pay no commission on their first ${FOUNDING_SALES} sales.</li>
+        <li><b>Premium subscriptions</b> – 49 ₺/month (planned): advanced search and extra features (<a href="#/premium">coming soon</a>)</li>
+        <li><b>AI-powered study tools</b> – offered as premium services in the future</li>
+      </ul></div>
+      <div class="card plan"><h3>📊 Where the money goes</h3><ul>
+        <li>Website development and hosting</li>
+        <li>Domain and database expenses</li>
+        <li>Payment processing fees</li>
+        <li>AI API and automation costs</li>
+        <li>Marketing and promotion (social media, campus events)</li>
+        <li>Maintenance, customer support and content moderation</li>
+      </ul></div>
+    </div>
+    <div class="plans" style="margin-bottom:20px">
+      <div class="card plan"><h3>🤝 Key partners</h3><ul>
+        <li>💳 <b>Payment service providers</b> – licensed, secure card payments</li>
+        <li>☁️ <b>Cloud &amp; storage providers</b> – hosting, database and file storage</li>
+        <li>✨ <b>AI &amp; automation service providers</b> – AI study tools and n8n workflows</li>
+        <li>✉️ <b>E-mail service providers</b> – notifications and confirmations</li>
+        <li>🎓 <b>University student clubs &amp; societies</b> – promotion on campus</li>
+        <li>📣 <b>Student brand ambassadors</b> – <a href="#/partners">apply here</a></li>
+        <li>⚖️ <b>Legal &amp; academic integrity advisors</b> – copyright and exam-sharing rules</li>
+        <li>🏛️ <b>Universities &amp; departments</b> – permission to share past exam papers</li>
+      </ul></div>
+      <div class="card plan"><h3>🧩 Key resources</h3><ul>
+        <li>🌐 <b>UniNotes website and database</b></li>
+        <li>📚 <b>Academic study materials uploaded by students</b></li>
+        <li>👥 <b>Student user community</b> – buyers, sellers and reviewers</li>
+        <li>🔎 <b>Search, filtering and file management systems</b></li>
+        <li>⚙️ <b>AI tools and workflow automation integrations</b></li>
+        <li>🔒 <b>Secure payment infrastructure</b></li>
+        <li>🛠️ <b>Development team</b> – builds, tests, maintains and improves the platform</li>
+      </ul></div>
+    </div>
+  </div>`;
+}
+
+/* ---------- ABOUT ---------- */
+function renderAbout(app){
+  const team = [
+    ['Betül Büyükbaskın'],
+    ['Fatih Erdoğan'],
+    ['Muhammet Talha Özer'],
+    ['Fatma Kılınç'],
+    ['Onuralp Leblebicier'],
+  ];
+  app.innerHTML = `<div class="container page-title"><h1>About UniNotes</h1><p>A student-centred academic marketplace and exam preparation platform.</p></div>
+  <div class="container" style="padding:20px 0 56px">
+    <div class="card" style="padding:26px;margin-bottom:20px">
+      <h2 style="margin-top:0">Our mission</h2>
+      <p>Many students struggle to find reliable resources for specific courses, especially before midterm and final examinations. Useful notes are scattered across messaging groups, cloud drives and unrelated websites. UniNotes brings lecture notes, summaries, study guides, practice questions and permitted past exam papers together in one organised place – by university, department, course, academic year and semester.</p>
+      <p style="margin-bottom:0">At the same time, students who create clear, original materials can earn money by selling them, while helping other students succeed.</p>
+    </div>
+    <div class="diff" style="margin-bottom:20px">
+      <div class="card"><div class="ic">🛒</div><h3>Marketplace</h3><p>Peer-to-peer sales of student-created materials with ratings, seller profiles and a ${COMMISSION * 100}% commission model.</p></div>
+      <div class="card"><div class="ic">🎯</div><h3>Exam preparation</h3><p>Practice questions, solutions and past exams from previous years – only where sharing is permitted.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>AI-supported learning</h3><p>Planned: summaries, key concepts and practice questions generated from uploaded materials, for more personalised learning.</p></div>
+    </div>
+    <div class="card" style="padding:26px;margin-bottom:20px">
+      <h2 style="margin-top:0">How the platform works behind the scenes</h2>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>Automated notifications:</b> upload received, material approved, purchase confirmed and sale completed. In the live version these workflows run on an automation tool such as n8n.</li>
+        <li><b>Content review:</b> new uploads are checked before they are published; reported materials are reviewed by moderators.</li>
+        <li><b>Secure payments:</b> handled by a licensed payment provider; UniNotes never stores card details.</li>
+        <li><b>Privacy:</b> only the data needed for an account is collected, in line with KVKK (Law No. 6698).</li>
+        <li><b>Cloud hosting &amp; secure file storage:</b> the website runs on cloud hosting; in the live version uploaded files and the user database are kept in secure cloud storage with backups.</li>
+        <li><b>E-mail notifications:</b> purchase confirmations, approvals and new-material alerts are also sent by e-mail through an e-mail service provider.</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:26px;margin-bottom:20px">
+      <h2 style="margin-top:0">Who UniNotes is for</h2>
+      <div class="diff" style="grid-template-columns:repeat(2,1fr)">
+        <div><b>📖 Students looking for course-specific materials</b><p class="hint" style="margin:4px 0 0">Find resources that match their own university, department and course.</p></div>
+        <div><b>📝 Students preparing for midterm and final exams</b><p class="hint" style="margin:4px 0 0">Practice questions, study guides and permitted past exams.</p></div>
+        <div><b>💰 Students who want to sell their original notes</b><p class="hint" style="margin:4px 0 0">Earn ${100 - COMMISSION * 100}% of every sale from their own work.</p></div>
+        <div><b>🎒 Students seeking affordable academic resources</b><p class="hint" style="margin:4px 0 0">Free materials and student-friendly prices.</p></div>
+      </div>
+    </div>
+    <div class="plans" style="margin-bottom:20px">
+      <div class="card plan"><h3>🎒 For buyers</h3><ul>
+        <li>Materials for <b>your</b> university, department, course and term</li>
+        <li>Practice questions and permitted past exams to learn the exam format</li>
+        <li>A <a href="#/courses">course catalogue</a> with the official course codes of Medipol Industrial and Computer Engineering</li>
+        <li>Preview, ratings and a ${REFUND_DAYS}-day money-back guarantee before you trust a material</li>
+        <li>Many free materials and student-friendly prices</li>
+        <li>Can't find something? Post a <a href="#/requests">request</a></li>
+      </ul></div>
+      <div class="card plan"><h3>💰 For sellers</h3><ul>
+        <li>Earn real money: keep ${100 - COMMISSION * 100}% of every sale, paid to your IBAN</li>
+        <li><b>Founding seller bonus:</b> first ${FOUNDING_SALES} paid sales commission-free</li>
+        <li>See what students need on the <a href="#/requests">request board</a></li>
+        <li>Seller profile, ratings and a ✓ Verified student badge build your reputation</li>
+        <li>Sales, commission and earnings in one dashboard</li>
+      </ul></div>
+    </div>
+    <div class="section-head"><div><h2>The team</h2><p>SPARK – Group 20 · Each member led one part of our Business Model Canvas.</p></div></div>
+    <div class="team">${team.map(([n]) => `<div class="card member"><span class="avatar lg">${initials(n)}</span><h4 style="margin-bottom:0">${esc(n)}</h4></div>`).join('')}</div>
+  </div>`;
+}
+
+/* ---------- PREMIUM ---------- */
+function renderPremium(app){
+  const u = me();
+  app.innerHTML = `<div class="container page-title"><h1>Plans</h1><p>UniNotes is free to use. Premium features with AI study tools are coming soon.</p></div>
+  <div class="container" style="padding:20px 0 56px">
+    <div class="plans">
+      <div class="card plan"><h3>Free</h3><div class="big-price" style="margin:6px 0 0">0 ₺</div><div class="hint">For every student</div>
+        <ul><li>✓ Search and filter all materials</li><li>✓ Document previews, ratings and reviews</li><li>✓ Buy materials and keep them in your library</li><li>✓ Sell your own notes and keep ${100 - COMMISSION * 100}% of each sale</li><li>✓ Notifications and customer support</li></ul></div>
+      <div class="card plan featured"><h3>Premium <span class="badge warn">coming soon</span></h3><div class="big-price" style="margin:6px 0 0">49 ₺ <span style="font-size:16px;font-weight:500;color:var(--muted)">/ month (planned)</span></div><div class="hint">For students who want to study smarter</div>
+        <ul><li>✨ <b>AI summaries</b> of eligible materials</li><li>✨ <b>Key concepts</b> highlighted automatically</li><li>✨ <b>AI-generated practice questions</b> from your materials</li><li>🔎 Advanced search (by instructor, exam type, topic)</li><li>🔔 Alerts when new materials are added for your courses</li></ul>
+        <form id="waitForm" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><input type="email" name="email" required placeholder="Your e-mail" value="${u ? esc(u.email) : ''}" style="flex:1;min-width:180px"><button class="btn">Join the waitlist</button></form></div>
+    </div>
+    <div class="card" style="padding:18px;margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>✨ See what the AI study tools will do</b><div class="hint" style="margin:2px 0 0">Example output for “Innovation and Entrepreneurship – Course Summary”: summary, key concepts and practice questions with answers.</div></div><button class="btn secondary" id="aiExample">Show example</button></div>
+    <p class="hint" style="margin-top:18px">AI features will only process materials whose owners allow it, and will never be used to create or share unauthorised exam content.</p>
+  </div>`;
+  $('#aiExample').onclick = () => showAiPreview(matById('m13'));
+  $('#waitForm').onsubmit = e => {
+    e.preventDefault(); const email = e.target.email.value.trim(); if (!email) return;
+    (db.waitlist = db.waitlist || []).push({email, date:new Date().toISOString()});
+    if (u) notify(u.id, 'You joined the UniNotes Premium waitlist. We will let you know when it launches.');
+    saveDB(); toast('You are on the waitlist!'); renderNav(currentNav);
+  };
+}
+
+/* ---------- AMBASSADORS & PARTNERS ---------- */
+function renderPartners(app){
+  const u = me();
+  app.innerHTML = `<div class="container page-title"><h1>Ambassadors &amp; partners</h1><p>Help UniNotes grow on your campus, or partner with us as a club, department or university.</p></div>
+  <div class="container" style="padding:20px 0 56px">
+    <div class="plans">
+      <form class="card plan" id="ambForm"><h3>🎓 Become a campus ambassador</h3><p class="hint">Introduce UniNotes to students at your university, share it in your class groups and grow it through word-of-mouth recommendations, and collect feedback. Ambassadors get early access to Premium.</p>
+        <div class="field"><label>Full name</label><input type="text" name="name" required value="${u ? esc(u.name) : ''}"></div>
+        <div class="field"><label>University e-mail</label><input type="email" name="email" required value="${u ? esc(u.email) : ''}"></div>
+        <div class="row2"><div class="field"><label>University</label><input type="text" name="uni" required value="${u ? esc(u.uni) : ''}"></div><div class="field"><label>Department</label><input type="text" name="dept" required value="${u ? esc(u.dept) : ''}"></div></div>
+        <div class="field"><label>Why do you want to join?</label><textarea name="msg" maxlength="500"></textarea></div>
+        <button class="btn block">Apply</button></form>
+      <form class="card plan" id="partForm"><h3>🤝 Clubs, departments &amp; universities</h3><p class="hint">Student clubs can promote UniNotes to their members. Departments and instructors can authorise the sharing of past exam papers for practice – these materials get a “Sharing permitted” badge.</p>
+        <div class="field"><label>Organisation type</label><select name="type"><option>Student club or society</option><option>Department or instructor</option><option>University office</option><option>Other</option></select></div>
+        <div class="field"><label>Organisation name</label><input type="text" name="org" required></div>
+        <div class="field"><label>Contact e-mail</label><input type="email" name="email" required></div>
+        <div class="field"><label>How would you like to work with us?</label><textarea name="msg" maxlength="500"></textarea></div>
+        <button class="btn block">Send request</button></form>
+    </div>
+  </div>`;
+  const save = (kind, f, okMsg) => {
+    const data = Object.fromEntries(new FormData(f));
+    (db.applications = db.applications || []).push({id:uid('a'), kind, ...data, date:new Date().toISOString(), status:'new'});
+    if (u) notify(u.id, okMsg);
+    saveDB(); f.reset(); toast(okMsg); renderNav(currentNav);
+  };
+  $('#ambForm').onsubmit = e => { e.preventDefault(); save('Ambassador', e.target, 'Thanks! We received your ambassador application.'); };
+  $('#partForm').onsubmit = e => { e.preventDefault(); save('Partner', e.target, 'Thanks! Our team will contact you about the partnership.'); };
+}
+
+/* ---------- MODERATION (content review) ---------- */
+function renderModeration(app){
+  const u = me();
+  if (u.role !== 'moderator') { app.innerHTML = `<div class="container" style="padding:60px 0">${emptyState('🔒','Moderators only','This page is only available to the UniNotes moderation team.','<a class="btn" href="#/">Go home</a>')}</div>`; return; }
+  const openReports = db.reports.filter(r => r.status !== 'closed');
+  const review = db.materials.filter(m => m.status === 'pending' || m.status === 'review');
+  const tickets = (db.tickets || []).filter(t => t.status !== 'closed');
+  const apps = db.applications || [];
+  app.innerHTML = `<div class="container page-title"><h1>Moderation panel</h1><p>Review reported content, copyright complaints, new uploads and support requests.</p></div>
+  <div class="container" style="padding:20px 0 56px">
+    <div class="tiles">
+      <div class="card tile"><span>Open reports</span><b>${openReports.length}</b></div>
+      <div class="card tile"><span>Materials to review</span><b>${review.length}</b></div>
+      <div class="card tile"><span>Support requests</span><b>${tickets.length}</b></div>
+      <div class="card tile"><span>Applications</span><b>${apps.length}</b></div>
+    </div>
+    <div class="mod-section"><div class="section-head"><h2>Reported content</h2></div>
+    ${openReports.length ? `<div class="card table-card"><table><thead><tr><th>Material</th><th>Reason</th><th>Details</th><th>Date</th><th></th></tr></thead><tbody>${openReports.map(r => { const m = matById(r.materialId); return `<tr><td>${m ? `<a href="#/material/${m.id}">${esc(m.title)}</a>` : 'Deleted material'}</td><td>${esc(r.reason)}</td><td>${esc(r.note || '–')}</td><td>${fmtDate(r.date)}</td><td style="white-space:nowrap"><button class="btn secondary sm" data-keep="${r.id}">Keep</button> <button class="btn danger sm" data-remove="${r.id}">Remove</button></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="hint">No open reports. 🎉</p>'}</div>
+    <div class="mod-section"><div class="section-head"><h2>Materials waiting for review</h2></div>
+    ${review.length ? `<div class="card table-card"><table><thead><tr><th>Material</th><th>Seller</th><th>Status</th><th></th></tr></thead><tbody>${review.map(m => `<tr><td><a href="#/material/${m.id}">${esc(m.title)}</a></td><td>${esc(userById(m.sellerId).name)}</td><td>${m.status === 'pending' ? 'New upload' : 'Hidden after reports'}</td><td style="white-space:nowrap"><button class="btn sm" data-approve="${m.id}">Approve</button> <button class="btn danger sm" data-reject="${m.id}">Remove</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nothing to review.</p>'}</div>
+    <div class="mod-section"><div class="section-head"><h2>Support requests &amp; feedback</h2></div>
+    ${tickets.length ? `<div class="card table-card"><table><thead><tr><th>Topic</th><th>From</th><th>Message</th><th>Date</th><th></th></tr></thead><tbody>${tickets.map(t => `<tr><td>${esc(t.topic)}</td><td>${esc(t.email)}</td><td>${esc(t.msg)}</td><td>${fmtDate(t.date)}</td><td><button class="btn secondary sm" data-close-t="${t.id}">Mark answered</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">No open requests.</p>'}</div>
+    <div class="mod-section"><div class="section-head"><h2>Ambassador &amp; partner applications</h2></div>
+    ${apps.length ? `<div class="card table-card"><table><thead><tr><th>Type</th><th>Name / organisation</th><th>E-mail</th><th>Date</th></tr></thead><tbody>${apps.map(a => `<tr><td>${esc(a.kind)}</td><td>${esc(a.name || a.org || '')}</td><td>${esc(a.email)}</td><td>${fmtDate(a.date)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">No applications yet.</p>'}</div>
+  </div>`;
+  const closeReport = (id, remove) => {
+    const r = db.reports.find(x => x.id === id); if (!r) return; const m = matById(r.materialId);
+    db.reports.filter(x => x.materialId === r.materialId).forEach(x => x.status = 'closed');
+    if (m) {
+      if (remove) { m.status = 'removed'; notify(m.sellerId, `"${m.title}" was removed after review because it broke the UniNotes rules (${r.reason}).`); }
+      else if (m.status === 'review') m.status = 'active';
+    }
+    saveDB(); toast(remove ? 'Material removed and seller notified.' : 'Report closed. Material stays online.'); route();
+  };
+  $$('[data-keep]').forEach(b => b.onclick = () => closeReport(b.dataset.keep, false));
+  $$('[data-remove]').forEach(b => b.onclick = () => closeReport(b.dataset.remove, true));
+  $$('[data-approve]').forEach(b => b.onclick = () => { const m = matById(b.dataset.approve); m.status = 'active'; notify(m.sellerId, `Good news! "${m.title}" was approved and is now visible to students.`); onPublished(m); saveDB(); toast('Material approved.'); route(); });
+  $$('[data-reject]').forEach(b => b.onclick = () => { const m = matById(b.dataset.reject); m.status = 'removed'; notify(m.sellerId, `"${m.title}" was not approved because it does not meet the UniNotes rules.`); saveDB(); toast('Material removed.'); route(); });
+  $$('[data-close-t]').forEach(b => b.onclick = () => { const t = db.tickets.find(x => x.id === b.dataset.closeT); t.status = 'closed'; saveDB(); toast('Marked as answered.'); route(); });
 }
 
 /* ---------- FOOTER ACTIONS ---------- */
@@ -1029,15 +1770,37 @@ function showPolicy(){
       <li>Copyrighted textbooks or slides of others must not be uploaded.</li>
       <li>Reported content is reviewed and removed if it breaks these rules; repeated violations close the account.</li>
     </ul>
+    <p class="hint" style="margin-top:12px">These rules are prepared with the support of legal and academic integrity advisors and are updated as universities share their own policies.</p>
     <div class="modal-actions"><button class="btn" data-close>Got it</button></div>`);
 }
 $('#policyLink').onclick = showPolicy;
+$('#privacyLink').onclick = () => openModal(`<h2>Privacy &amp; KVKK notice</h2>
+  <p>UniNotes processes personal data in line with Türkiye's Personal Data Protection Law No. 6698 (KVKK).</p>
+  <ul style="padding-left:18px;margin:0">
+    <li><b>What we collect:</b> name, university e-mail, student ID, university and department – only what an account needs.</li>
+    <li><b>Why:</b> to run your account, process purchases, pay sellers and send notifications.</li>
+    <li><b>Payments:</b> card details are handled only by a licensed payment provider and are never stored by UniNotes.</li>
+    <li><b>Your rights:</b> you can ask to see, correct or delete your data at any time through Help &amp; support.</li>
+    <li><b>This demo:</b> all data stays in your own browser and is never sent to a server.</li>
+  </ul>
+  <div class="modal-actions"><button class="btn" data-close>Close</button></div>`);
+$('#termsLink').onclick = () => openModal(`<h2>Terms of use (summary)</h2>
+  <ul style="padding-left:18px;margin:0">
+    <li>Sellers keep <b>${100 - COMMISSION * 100}%</b> of each sale; UniNotes keeps a <b>${COMMISSION * 100}% commission</b> (for example, 15 ₺ of a 100 ₺ sale).</li>
+    <li>Sellers may only upload their own original work or material they have the right to share.</li>
+    <li>Past exam papers and solutions require permission from the instructor or department.</li>
+    <li>Copyright holders can send a takedown request through Help &amp; support (topic: Copyright complaint); reported materials are reviewed by moderators.</li>
+    <li><b>Founding seller program:</b> each seller's first ${FOUNDING_SALES} paid sales are commission-free.</li>
+    <li><b>Money-back guarantee:</b> buyers can request a refund within ${REFUND_DAYS} days if a material does not match its description.</li>
+    <li>Purchased materials are for personal study use only and must not be redistributed.</li>
+  </ul>
+  <div class="modal-actions"><button class="btn" data-close>Close</button></div>`);
 $('#supportLink').onclick = () => {
   const u = me();
   openModal(`<h2>Help &amp; support</h2>
     <p class="hint" style="margin-top:0">Questions about a purchase, a payment or your account? Or an idea to make UniNotes better? Write to us.</p>
     <form id="supForm">
-      <div class="field"><label>Topic</label><select name="topic"><option>Problem with a purchase</option><option>Account or login</option><option>Selling and earnings</option><option>Feedback / suggestion</option><option>Other</option></select></div>
+      <div class="field"><label>Topic</label><select name="topic"><option>Problem with a purchase</option><option>Copyright complaint</option><option>Account or login</option><option>Selling and earnings</option><option>Feedback / suggestion</option><option>Other</option></select></div>
       <div class="field"><label>Your e-mail</label><input type="email" name="email" value="${u ? esc(u.email) : ''}" required></div>
       <div class="field"><label>Message</label><textarea name="msg" required maxlength="1000"></textarea></div>
       <div class="modal-actions"><button type="button" class="btn secondary" data-close>Cancel</button><button class="btn">Send</button></div>
@@ -1058,6 +1821,13 @@ $('#resetLink').onclick = () => {
     db = seed(); saveDB(); closeModal(); toast('Demo data restored.'); go('#/');
   };
 };
+
+/* Cookie / storage notice (KVKK) */
+try { if (!localStorage.getItem('uninotes_cookie_ok')) {
+  document.body.insertAdjacentHTML('beforeend', `<div class="cookie" id="cookieBar"><div style="flex:1">We use your browser's storage to keep you logged in and to save your demo data. See our <button class="link-btn" id="ckPriv" style="color:#9fb6ff">Privacy &amp; KVKK notice</button>.</div><button class="btn sm" id="ckOk">OK</button></div>`);
+  $('#ckOk').onclick = () => { try { localStorage.setItem('uninotes_cookie_ok', '1'); } catch (e) {} $('#cookieBar').remove(); };
+  $('#ckPriv').onclick = () => $('#privacyLink').click();
+} } catch (e) {}
 
 route();
 </script>
