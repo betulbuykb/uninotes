@@ -159,6 +159,9 @@ textarea{min-height:96px;resize:vertical}
 .paper .locked{filter:blur(4px);user-select:none;color:#555}
 .paper .fade{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px}
 .paper .fade div{text-align:center;font-family:-apple-system,Segoe UI,sans-serif}
+.pdf-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:430px;gap:12px}
+.spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .paper-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px}
 .info{padding:24px;position:sticky;top:84px}
 .info h1{font-size:24px;margin:10px 0 6px;line-height:1.25}
@@ -327,7 +330,7 @@ footer .flinks{display:flex;gap:16px;flex-wrap:wrap}
    All data is kept in the browser's localStorage.
    ========================================================= */
 
-const DB_KEY = 'uninotes_db_v6';
+const DB_KEY = 'uninotes_db_v7';
 const FILE_PREFIX = 'uninotes_file_';
 const COMMISSION = 0.15;
 const FOUNDING_SALES = 5;   // founding seller program: first 5 paid sales are commission-free
@@ -336,8 +339,8 @@ const MAX_FILE_BYTES = 1.5 * 1024 * 1024;
 
 const TYPES = ['Lecture Notes','Summary','Study Guide','Practice Questions','Past Exam','Solutions & Explanations'];
 const PERM_TYPES = ['Past Exam','Solutions & Explanations'];
-const UNIS = ['Istanbul Medipol University','Istanbul Technical University','Boğaziçi University','Marmara University','Yıldız Technical University'];
-const DEPTS = ['Industrial Engineering','Computer Engineering','Economics','Business Administration','Mathematics'];
+const UNIS = ['Istanbul Medipol University','Istanbul Technical University','Boğaziçi University','Marmara University','Yıldız Technical University','Bezmialem Vakıf University','Ankara Social Sciences University','University of Health Sciences'];
+const DEPTS = ['Industrial Engineering','Computer Engineering','Economics','Business Administration','Mathematics','Psychology','Architecture','Pharmacy','Management Information Systems','Medicine'];
 
 /* Real course plans of Istanbul Medipol University (source: SENS course catalogue, sens.medipol.edu.tr).
    [code, course name, class year, semester, required?] */
@@ -402,6 +405,11 @@ function seed(){
     {id:'u5', name:'Demo Student', email:'demo@std.medipol.edu.tr', uni:UNIS[0], dept:'Industrial Engineering', studentId:'6322xxxx', pw:hashPw('demo123'), joined:daysAgo(90), role:'moderator'},
     {id:'u7', name:'Deniz Arslan', email:'deniz.arslan@std.medipol.edu.tr', uni:UNIS[0], dept:'Computer Engineering', studentId:'2122xxxx', pw:hashPw('demo123'), joined:daysAgo(240)},
     {id:'u8', name:'Selin Koç', email:'selin.koc@std.medipol.edu.tr', uni:UNIS[0], dept:'Industrial Engineering', studentId:'2221xxxx', pw:hashPw('demo123'), joined:daysAgo(210)},
+    {id:'u9', name:'Zehra Aksoy', email:'zehra.aksoy@std.medipol.edu.tr', uni:UNIS[0], dept:'Psychology', studentId:'2311xxxx', pw:hashPw('demo123'), joined:daysAgo(120)},
+    {id:'u10', name:'Emre Şahin', email:'emre.sahin@std.medipol.edu.tr', uni:UNIS[0], dept:'Architecture', studentId:'2312xxxx', pw:hashPw('demo123'), joined:daysAgo(110)},
+    {id:'u11', name:'Ece Yıldız', email:'ece.yildiz@bezmialem.edu.tr', uni:UNIS[5], dept:'Pharmacy', studentId:'2201xxxx', pw:hashPw('demo123'), joined:daysAgo(160)},
+    {id:'u12', name:'Burak Öztürk', email:'burak.ozturk@asbu.edu.tr', uni:UNIS[6], dept:'Management Information Systems', studentId:'2205xxxx', pw:hashPw('demo123'), joined:daysAgo(130)},
+    {id:'u13', name:'Nil Arslan', email:'nil.arslan@sbu.edu.tr', uni:UNIS[7], dept:'Medicine', studentId:'2410xxxx', pw:hashPw('demo123'), joined:daysAgo(70)},
     {id:'u6', name:'Ayşe Çelik', email:'ayse.celik@std.yildiz.edu.tr', uni:UNIS[4], dept:'Industrial Engineering', studentId:'2101xxxx', pw:hashPw('demo123'), joined:daysAgo(150)},
   ];
   const M = (id, title, type, uni, dept, code, course, year, sem, term, price, seller, pages, age, desc, lines, permitted = false) =>
@@ -464,9 +472,24 @@ function seed(){
     M('m19','Introduction to Game Theory – Summary','Summary',UNIS[0],'Industrial Engineering','IND3115968','Introduction to Game Theory',3,'Fall','2025-2026',0,'u8',1,7,
       'A free summary: dominated strategies, Nash equilibrium with the prisoner’s dilemma, mixed strategies and backward induction.',
       ['1. Normal-form games and dominated strategies','2. Nash equilibrium','Prisoner’s dilemma: (Defect, Defect) is the unique equilibrium','3. Mixed strategies – Matching Pennies','4. Sequential games and backward induction']),
+    M('m20','Introduction to Scientific Thinking – Notes','Lecture Notes',UNIS[0],'Psychology','PSY1113415','Introduction to Scientific Thinking',1,'Fall','2025-2026',35,'u9',2,12,
+      'Notes for the first-year course: the scientific method, variables and hypotheses, research designs, reliability and validity, thinking errors and research ethics.',
+      ['1. What makes thinking scientific?','2. Variables & hypotheses – IV, DV, operational definitions','3. Research designs – descriptive, correlational, experimental','4. Reliability & validity','5. Thinking errors – confirmation bias, availability']),
+    M('m21','Basic Design – Theory Notes for the Jury','Study Guide',UNIS[0],'Architecture','ARC1115815','Basic Design',1,'Fall','2025-2026',40,'u10',2,9,
+      'Elements and principles of design, Gestalt laws, the golden ratio, colour basics and a studio checklist for the jury.',
+      ['1. Elements of design – point, line, plane, volume','2. Principles – balance, rhythm, contrast, hierarchy','3. Gestalt laws & golden ratio','4. Colour basics','5. Studio checklist']),
+    M('m22','Pharmacology I – Pharmacokinetics & Pharmacodynamics Summary','Summary',UNIS[5],'Pharmacy','ECZ202','Pharmacology I',2,'Spring','2024-2025',50,'u11',2,45,
+      'ADME, bioavailability, volume of distribution, clearance and half-life formulas with a worked example, plus dose–response curves, agonists and antagonists.',
+      ['1. Pharmacokinetics – ADME','2. Key formulas: Vd, CL, t½ = 0.693 × Vd / CL','3. Loading and maintenance dose','4. Dose–response curve: potency vs. efficacy','5. Agonists, antagonists, therapeutic index']),
+    M('m23','Introduction to Information Systems – Midterm Notes','Lecture Notes',UNIS[6],'Management Information Systems','MIS105','Introduction to Information Systems and Technologies',1,'Fall','2025-2026',30,'u12',2,20,
+      'Data vs. information, IS components, TPS/MIS/DSS/ESS, ERP/CRM/SCM, Porter\'s five forces and cloud models (IaaS, PaaS, SaaS).',
+      ['1. Data → information → knowledge','2. Components of an information system','3. Types of IS – TPS, MIS, DSS, ESS','4. IS & competitive advantage','5. Cloud computing – IaaS, PaaS, SaaS']),
+    M('m24','From Molecule to Cell – Committee Notes','Lecture Notes',UNIS[7],'Medicine','MLHC 19 001 01 1','From Molecule to Cell',1,'Fall','2025-2026',45,'u13',2,8,
+      'Cell biology part of the Year 1 committee: membrane structure, transport, organelles, the central dogma and the cell cycle, with tables for quick revision.',
+      ['1. Cell membrane – fluid mosaic model','2. Membrane transport – diffusion, osmosis, Na⁺/K⁺-ATPase','3. Organelles and their functions','4. Central dogma','5. Cell cycle – mitosis vs. meiosis']),
   ];
   /* Real sample PDFs hosted next to the site (files/m1.pdf …) so every visitor can preview and download them. */
-  const REAL_PAGES = {m1:3, m2:2, m3:2, m4:2, m5:2, m6:2, m7:2, m8:2, m9:2, m10:2, m11:2, m12:2, m13:4, m14:2, m15:2, m16:2, m17:2, m18:2, m19:2};
+  const REAL_PAGES = {m1:3, m2:2, m3:2, m4:2, m5:2, m6:2, m7:2, m8:2, m9:2, m10:2, m11:2, m12:2, m13:4, m14:2, m15:2, m16:2, m17:2, m18:2, m19:2, m20:2, m21:2, m22:2, m23:2, m24:2};
   materials.forEach(m => { if (REAL_PAGES[m.id]) { m.pages = REAL_PAGES[m.id]; m.fileUrl = 'files/' + m.id + '.pdf'; } });
   const fix = (id, o) => Object.assign(materials.find(m => m.id === id), o);
   fix('m2', {title:'Modelling and Optimization – Solved Practice Questions (Simplex & Duality)', desc:'Solved LP set with step-by-step solutions: modelling, graphical method, simplex tableau, Big-M, duality, shadow prices and complementary slackness.'});
@@ -479,7 +502,8 @@ function seed(){
   const purchases = [P('u2','m1',30),P('u3','m1',28),P('u4','m1',20),P('u6','m1',12),P('u3','m2',18),P('u4','m2',9),P('u1','m4',80),P('u3','m4',60),
     P('u1','m6',40),P('u2','m7',100),P('u1','m8',70),P('u2','m9',20),P('u2','m10',50),P('u4','m3',33),P('u6','m3',14),
     P('u1','m5',60),P('u3','m5',55),P('u4','m5',41),P('u1','m11',10),P('u6','m12',30),P('u2','m12',22),
-    P('u8','m13',5),P('u7','m13',4),P('u2','m13',3),P('u5','m14',3),P('u8','m15',60),P('u1','m16',15),P('u8','m16',12),P('u1','m18',8),P('u7','m18',6),P('u1','m19',5)];
+    P('u8','m13',5),P('u7','m13',4),P('u2','m13',3),P('u5','m14',3),P('u8','m15',60),P('u1','m16',15),P('u8','m16',12),P('u1','m18',8),P('u7','m18',6),P('u1','m19',5),
+    P('u10','m20',6),P('u13','m20',4),P('u9','m21',5),P('u13','m22',30),P('u5','m22',20),P('u11','m23',10),P('u9','m24',4),P('u11','m24',3)];
   const R = (user, mat, stars, text, age) => ({id:uid('r'), materialId:mat, userId:user, stars, text, date:daysAgo(age)});
   const reviews = [
     R('u2','m1',5,'Saved me before the midterm, the formulas are very clear.',25), R('u3','m1',4,'Good summary. A few more examples would be nice.',22),
@@ -490,7 +514,9 @@ function seed(){
     R('u2','m10',4,'Covers everything in the syllabus.',45), R('u2','m9',5,'Explanations are better than the textbook.',15),
     R('u8','m13',5,'The BMC table and the TAM/SAM/SOM part helped a lot for our term project.',4), R('u7','m13',5,'Short, clear and covers the whole course.',3),
     R('u5','m14',4,'Good practice before the exam, the SOM question is very typical.',2), R('u1','m16',5,'The scheduling example is explained perfectly.',13),
-    R('u1','m18',5,'Saved me in the Arena project.',7), R('u8','m15',4,'Clear SQL solutions.',55),
+    R('u1','m18',5,'Saved me in the Arena project.',7),
+    R('u10','m20',5,'The research designs table is exactly what the midterm asked.',5), R('u9','m21',4,'Nice summary of the principles, helped before the jury.',4),
+    R('u13','m22',5,'Half-life example made the formulas click.',25), R('u11','m23',4,'Clear and short, good for the midterm.',8), R('u9','m24',5,'Na/K pump table saved me!',3), R('u8','m15',4,'Clear SQL solutions.',55),
   ];
   const notifications = [
     {id:uid('n'), userId:'u5', text:'Your material "Probability and Random Variables – Lecture Notes, Weeks 1–7" was sold. You earned ' + money(39*(1-COMMISSION)) + '.', date:daysAgo(14), read:false},
@@ -824,6 +850,14 @@ function renderMaterial(app, id){
   const lines = m.preview && m.preview.length ? m.preview : [m.desc];
   const shown = unlocked ? lines : lines.slice(0, 3);
   const hidden = unlocked ? [] : lines.slice(3);
+  const textPreviewHtml = `
+          <h2>${esc(m.title)}</h2>
+          <div class="sub">${esc(m.code)} ${esc(m.course)} · ${esc(m.uni)} · ${esc(m.sem)} ${esc(m.term)}</div>
+          ${shown.map(l => `<p>${esc(l)}</p>`).join('')}
+          ${hidden.length ? `<div class="locked">${hidden.map(l => `<p>${esc(l)}</p>`).join('')}<p>Further content continues on the following pages with examples and explanations.</p></div>` : ''}
+          ${!unlocked ? `<div class="fade"><div><div style="font-size:26px">🔒</div><b>${hidden.length ? 'Rest of the document is locked' : 'Preview only'}</b><div class="hint">${m.price === 0 ? 'Get it for free to open all' : 'Buy to unlock all'} ${esc(m.pages)} pages</div></div></div>` : ''}
+`;
+  window._previewFallback = textPreviewHtml;
   const canReview = hasIt && !isOwner && !revs.some(r => r.userId === u.id);
 
   let action;
@@ -837,12 +871,7 @@ function renderMaterial(app, id){
     <div>
       <div class="card paper-wrap">
         <div class="paper-label"><span id="pageCount">📄 PDF preview · page 1 of ${esc(m.pages)}</span><span>${unlocked ? '<span class="badge ok">Full access</span>' : '<span class="badge gray">Preview</span>'}</span></div>
-        <div class="paper" id="paperBox">
-          <h2>${esc(m.title)}</h2>
-          <div class="sub">${esc(m.code)} ${esc(m.course)} · ${esc(m.uni)} · ${esc(m.sem)} ${esc(m.term)}</div>
-          ${shown.map(l => `<p>${esc(l)}</p>`).join('')}
-          ${hidden.length ? `<div class="locked">${hidden.map(l => `<p>${esc(l)}</p>`).join('')}<p>Further content continues on the following pages with examples and explanations.</p></div>` : ''}
-          ${!unlocked ? `<div class="fade"><div><div style="font-size:26px">🔒</div><b>${hidden.length ? 'Rest of the document is locked' : 'Preview only'}</b><div class="hint">${m.price === 0 ? 'Get it for free to open all' : 'Buy to unlock all'} ${esc(m.pages)} pages</div></div></div>` : ''}
+        ${(m.fileUrl || m.file) ? `<div class="paper pdf-loading" id="paperBox"><div class="spinner"></div><div class="hint">Loading preview…</div>` : `<div class="paper" id="paperBox">${textPreviewHtml}`}
         </div>
       </div>
       <div class="card desc">
@@ -919,13 +948,15 @@ function renderMaterial(app, id){
 }
 
 /* ---------- REAL PDF PREVIEW (first page of an uploaded PDF, via pdf.js) ---------- */
+let _pdfJsPromise = null;
 function loadPdfJs(){
   if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-  return new Promise((res, rej) => {
+  if (_pdfJsPromise) return _pdfJsPromise;
+  return _pdfJsPromise = new Promise((res, rej) => {
     const s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
     s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(window.pdfjsLib); };
-    s.onerror = rej; document.head.appendChild(s);
+    s.onerror = e => { _pdfJsPromise = null; rej(e); }; document.head.appendChild(s);
   });
 }
 async function renderPdfPreview(m, unlocked){
@@ -948,7 +979,7 @@ async function renderPdfPreview(m, unlocked){
       box.replaceWith(wrap);
     }
     const lbl = $('#pageCount'); if (lbl) lbl.textContent = '📄 PDF preview · ' + pdf.numPages + (pdf.numPages > 1 ? ' pages' : ' page');
-  } catch (e) { /* keep the text preview if the PDF cannot be rendered */ }
+  } catch (e) { const box = $('#paperBox'); if (box && window._previewFallback) { box.classList.remove('pdf-loading'); box.innerHTML = window._previewFallback; } }
 }
 
 /* ---------- PURCHASE (simulated) ---------- */
@@ -1452,6 +1483,11 @@ const AI_PREVIEW = {
   m16:{s:'Operating systems basics: processes, scheduling, synchronisation, deadlocks and memory.', k:['Process states','FCFS, SJF, Round Robin','Semaphores and mutexes','Four deadlock conditions'], q:[['Which scheduling algorithm gives the minimum average waiting time?','SJF (shortest job first).'],['Name the four necessary conditions for deadlock.','Mutual exclusion, hold and wait, no preemption, circular wait.'],['What does aging solve?','Starvation in priority scheduling.']]},
   m17:{s:'Statistical process control with control charts, process capability and Six Sigma.', k:['Common vs. special causes','X̄ and R charts','p and c charts','Cp and Cpk'], q:[['USL = 56, LSL = 44, σ = 1.5. Find Cp.','12 / 9 ≈ 1.33.'],['Which chart is used for the number of defects per unit?','The c-chart.'],['What are the five DMAIC steps?','Define, Measure, Analyse, Improve, Control.']]},
   m18:{s:'How to build, feed and analyse a discrete-event simulation model in Arena.', k:['Create, Process, Decide, Dispose','Input analysis','Replications and confidence intervals','Warm-up period'], q:[['Which module models a server that customers wait for?','Process (seize – delay – release).'],['Why run several replications?','One run is random; replications give a mean and a confidence interval.'],['λ = 8/h, μ = 10/h in M/M/1. Find ρ.','0.8.']]},
+  m20:{s:'Scientific thinking means testing falsifiable claims with observation, choosing the right research design and avoiding common thinking errors.', k:['Falsifiability','IV vs. DV and operational definitions','Correlation ≠ causation','Reliability vs. validity'], q:[['Which design can show cause and effect?','An experiment with random assignment.'],['Coffee drinkers get better grades. Can we say coffee causes better grades?','No – it is correlational; a third variable (e.g. study time) may explain both.'],['Can a test be valid but not reliable?','No. Reliability is necessary (but not sufficient) for validity.']]},
+  m21:{s:'Basic design combines elements (point, line, plane, volume) with principles (balance, rhythm, contrast, hierarchy) to build a clear composition.', k:['Elements of design','Principles of composition','Gestalt laws','Golden ratio ≈ 1.618'], q:[['Name three types of balance.','Symmetric, asymmetric and radial.'],['What does the figure–ground principle describe?','We see an object (figure) separated from its background (ground).'],['Which colours give the strongest contrast?','Complementary colours – opposite on the colour wheel.']]},
+  m22:{s:'Pharmacokinetics (ADME) describes how the body handles a drug; pharmacodynamics describes the drug\'s effect, summarised by the dose–response curve.', k:['ADME','t½ = 0.693 × Vd / CL','Steady state after 4–5 half-lives','Potency vs. efficacy'], q:[['Vd = 50 L, CL = 5 L/h. Find t½.','0.693 × 50 / 5 ≈ 6.9 h.'],['What does a competitive antagonist do to the dose–response curve?','Shifts it to the right; the maximum effect stays the same.'],['Why is oral bioavailability often below 100%?','Incomplete absorption and first-pass metabolism in the liver.']]},
+  m23:{s:'Information systems turn data into information for decisions; different system types serve different management levels and can create competitive advantage.', k:['Data vs. information','TPS, MIS, DSS, ESS','ERP, CRM, SCM','IaaS, PaaS, SaaS'], q:[['Which system supports daily transactions such as sales?','A transaction processing system (TPS).'],['Gmail is an example of which cloud model?','SaaS.'],['Name Porter\'s five forces.','Rivalry, threat of new entrants, threat of substitutes, buyer power, supplier power.']]},
+  m24:{s:'Cells are bounded by a fluid mosaic membrane, move substances by passive and active transport, and copy themselves through the cell cycle.', k:['Fluid mosaic model','Passive vs. active transport','Organelle functions','Mitosis vs. meiosis'], q:[['How many Na⁺ and K⁺ ions does the Na⁺/K⁺-ATPase move per ATP?','3 Na⁺ out and 2 K⁺ in.'],['In which phase is DNA replicated?','S phase of interphase.'],['How many cells does meiosis produce, and are they haploid or diploid?','Four haploid cells.']]},
   m19:{s:'Core ideas of game theory: dominance, Nash equilibrium, mixed strategies and backward induction.', k:['Dominated strategies','Nash equilibrium','Mixed strategies','Backward induction'], q:[['Why is (Defect, Defect) the equilibrium in the prisoner\'s dilemma?','Defect is the best reply to every move of the other player.'],['Does every finite game have a Nash equilibrium?','Yes, at least one in mixed strategies (Nash, 1950).'],['What does backward induction remove?','Non-credible threats.']]},
 };
 function showAiPreview(m){
@@ -1830,6 +1866,8 @@ try { if (!localStorage.getItem('uninotes_cookie_ok')) {
 } } catch (e) {}
 
 route();
+/* load the PDF viewer in the background so previews open faster */
+setTimeout(() => loadPdfJs().catch(() => {}), 400);
 </script>
 </body>
 </html>
