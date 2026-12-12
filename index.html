@@ -327,7 +327,7 @@ footer .flinks{display:flex;gap:16px;flex-wrap:wrap}
    All data is kept in the browser's localStorage.
    ========================================================= */
 
-const DB_KEY = 'uninotes_db_v5';
+const DB_KEY = 'uninotes_db_v6';
 const FILE_PREFIX = 'uninotes_file_';
 const COMMISSION = 0.15;
 const FOUNDING_SALES = 5;   // founding seller program: first 5 paid sales are commission-free
@@ -437,8 +437,8 @@ function seed(){
     M('m10','Production Planning & Control – Lecture Notes','Lecture Notes',UNIS[0],'Industrial Engineering','IND3149120','Production Planning and Control',3,'Fall','2024-2025',50,'u1',40,100,
       'Complete lecture notes: forecasting, aggregate planning, MRP, inventory models and lot sizing, with solved numerical examples.',
       ['Forecasting: moving average and exponential smoothing F(t+1) = αD(t) + (1 − α)F(t)','Aggregate planning: chase vs. level strategy','MRP: gross requirements, scheduled receipts, net requirements','EOQ = √(2DS / H)','Lot sizing: lot-for-lot, EOQ, POQ']),
-    M('m11','Linear Algebra – Free One-Page Summary','Summary',UNIS[1],'Computer Engineering','MAT261','Linear Algebra',2,'Fall','2025-2026',0,'u2',2,15,
-      'A free one-page summary of the most important linear algebra results.',
+    M('m11','Linear Algebra – Free Summary','Summary',UNIS[1],'Computer Engineering','MAT261','Linear Algebra',2,'Fall','2025-2026',0,'u2',2,15,
+      'A free two-page summary of the most important linear algebra results: row reduction, determinants, eigenvalues, rank–nullity and projections.',
       ['Row reduction to RREF in 3 steps','det(AB) = det(A) · det(B)','Eigenvalues: solve det(A − λI) = 0','Rank–nullity theorem: rank(A) + nullity(A) = n','Orthogonal projection: proj_u v = (v·u / u·u) u']),
     M('m12','Calculus I – Past Final 2025 + Solutions','Past Exam',UNIS[4],'Mathematics','MAT1001','Calculus I',1,'Spring','2024-2025',25,'u6',10,50,
       'The Spring 2025 Calculus I final with detailed solutions. Shared with department permission – past finals are published by the department for practice.',
@@ -447,7 +447,7 @@ function seed(){
       'The whole course in two pages: types of innovation, finding opportunities, the 9 blocks of the Business Model Canvas, lean startup and MVP, TAM/SAM/SOM, financing and a pitch checklist.',
       ['1. Innovation – invention vs. innovation; incremental, radical and disruptive','2. Finding opportunities and validating the problem','3. Business Model Canvas – the 9 blocks and the question each one answers','4. Lean startup: Build → Measure → Learn, MVP, pivot','5. Market size: TAM, SAM, SOM','6. Financing and intellectual property']),
     M('m14','Innovation and Entrepreneurship – Practice Questions with Answers','Practice Questions',UNIS[0],'Computer Engineering','COE3149190','Innovation and Entrepreneurship',3,'Fall','2025-2026',35,'u7',1,4,
-      'Five exam-style questions with model answers: invention vs. innovation, BMC blocks, MVP, a TAM/SAM/SOM calculation and intellectual property.',
+      'Nine exam-style questions with model answers: invention vs. innovation, BMC blocks, MVP, pivot, a TAM/SAM/SOM and a break-even calculation, IP, financing and marketplace risks.',
       ['Q1. What is the difference between invention and innovation?','Q2. Which BMC block does “15% commission per sale” belong to?','Q3. Explain the purpose of an MVP with an example.','Q4. TAM 6M, SAM 400k, 2% share → SOM = 8,000 students','Q5. Two ways a software startup can protect its IP']),
     M('m15','Databases – SQL Practice Questions with Solutions','Practice Questions',UNIS[0],'Computer Engineering','COE3249650','Databases',3,'Spring','2024-2025',40,'u7',1,75,
       'SQL questions on SELECT, GROUP BY, HAVING and JOIN, plus a normalisation question, each with the full solution.',
@@ -466,10 +466,10 @@ function seed(){
       ['1. Normal-form games and dominated strategies','2. Nash equilibrium','Prisoner’s dilemma: (Defect, Defect) is the unique equilibrium','3. Mixed strategies – Matching Pennies','4. Sequential games and backward induction']),
   ];
   /* Real sample PDFs hosted next to the site (files/m1.pdf …) so every visitor can preview and download them. */
-  const REAL_PAGES = {m1:2, m2:1, m3:1, m4:1, m5:1, m6:1, m7:1, m8:1, m9:1, m10:1, m11:1, m12:1, m13:2, m14:1, m15:1, m16:1, m17:1, m18:1, m19:1};
+  const REAL_PAGES = {m1:3, m2:2, m3:2, m4:2, m5:2, m6:2, m7:2, m8:2, m9:2, m10:2, m11:2, m12:2, m13:4, m14:2, m15:2, m16:2, m17:2, m18:2, m19:2};
   materials.forEach(m => { if (REAL_PAGES[m.id]) { m.pages = REAL_PAGES[m.id]; m.fileUrl = 'files/' + m.id + '.pdf'; } });
   const fix = (id, o) => Object.assign(materials.find(m => m.id === id), o);
-  fix('m2', {title:'Modelling and Optimization – Solved Practice Questions (Simplex & Duality)', desc:'Five exam-style questions with full step-by-step solutions: simplex method, duality, shadow prices, LP modelling and the big-M method.'});
+  fix('m2', {title:'Modelling and Optimization – Solved Practice Questions (Simplex & Duality)', desc:'Solved LP set with step-by-step solutions: modelling, graphical method, simplex tableau, Big-M, duality, shadow prices and complementary slackness.'});
   fix('m4', {desc:'Everything you need for the final in one guide: complexity table, stacks and queues, BST deletion, heaps and hashing, plus practice questions with answers.'});
   fix('m5', {title:'Algorithms – Midterm Practice Exam with Solutions', desc:'A practice exam in the style of a typical BLG335E midterm, with full solutions. Demo sample: the questions are illustrative and are not an official exam of any university.',
     preview:['Midterm practice exam – sample written for the UniNotes demo','Q1 (20 pts) Solve T(n) = 2T(n/2) + n using the Master Theorem.','Solution: a = 2, b = 2, f(n) = n  ->  Case 2  ->  T(n) = Θ(n log n)','Q2 (25 pts) Apply one Lomuto partition to [7, 2, 9, 4, 3, 8].','Q3 (25 pts) Show that building a heap takes O(n) time.']});
