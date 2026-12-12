@@ -67,6 +67,12 @@ button{font:inherit}
 .ctable .acts{white-space:nowrap;text-align:right}
 @media(max-width:760px){.feature-course{flex-direction:column;align-items:flex-start}.feature-actions{width:100%}.ctable thead{display:none}.ctable,.ctable tbody,.ctable tr,.ctable td{display:block;width:100%}.ctable tr{padding:10px 0;border-bottom:1px solid var(--line)}.ctable td{border:0;padding:2px 4px}.ctable .acts{text-align:left;padding-top:8px}.ctable .hide-sm{display:none}}
 p a,li a,.hint a,label a{text-decoration:underline}
+.bmc{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;grid-template-areas:"kp kp ka ka vp vp cr cr cs cs" "kp kp kr kr vp vp ch ch cs cs" "co co co co co rs rs rs rs rs"}
+.bmc-b{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.bmc-b h4{margin:0 0 6px;font-size:14px;color:var(--primary)}
+.bmc-b ul{margin:0;padding-left:16px;font-size:13px;line-height:1.45;color:var(--text)}
+.bmc-kp{grid-area:kp;background:#f7f9ff}.bmc-ka{grid-area:ka}.bmc-kr{grid-area:kr}.bmc-vp{grid-area:vp;background:#fffbea}.bmc-cr{grid-area:cr}.bmc-ch{grid-area:ch}.bmc-cs{grid-area:cs;background:#f2fbf5}.bmc-co{grid-area:co;background:#fff6f6}.bmc-rs{grid-area:rs;background:#f2fbf5}
+@media(max-width:900px){.bmc{grid-template-columns:1fr;grid-template-areas:"cs" "vp" "ch" "cr" "rs" "kr" "ka" "kp" "co"}}
 .hero{background:linear-gradient(135deg,#1f3fb8 0%,#2f5bea 55%,#5b7cff 100%);color:#fff;padding:64px 0 72px}
 .hero h1{font-size:44px;line-height:1.1;margin:0 0 14px;max-width:680px;letter-spacing:-.5px}
 .hero p{font-size:18px;opacity:.92;max-width:620px;margin:0 0 28px}
@@ -330,12 +336,18 @@ footer .flinks{display:flex;gap:16px;flex-wrap:wrap}
    All data is kept in the browser's localStorage.
    ========================================================= */
 
-const DB_KEY = 'uninotes_db_v7';
+const DB_KEY = 'uninotes_db_v8';
 const FILE_PREFIX = 'uninotes_file_';
 const COMMISSION = 0.15;
 const FOUNDING_SALES = 5;   // founding seller program: first 5 paid sales are commission-free
 const REFUND_DAYS = 7;      // money-back guarantee window           // platform commission on each sale
-const MAX_FILE_BYTES = 1.5 * 1024 * 1024;
+const MAX_FILE_BYTES = 25 * 1024 * 1024;   // uploaded PDFs are kept in the browser's IndexedDB in this demo
+/* ---------- file storage (IndexedDB) ---------- */
+function idbOpen(){ return new Promise((res, rej) => { const r = indexedDB.open('uninotes_files', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function fileSave(id, blob){ const d = await idbOpen(); return new Promise((res, rej) => { const t = d.transaction('files', 'readwrite'); t.objectStore('files').put(blob, id); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+async function fileGet(id){ try { const d = await idbOpen(); return await new Promise(res => { const r = d.transaction('files').objectStore('files').get(id); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); } catch (e) { return null; } }
+async function fileDel(id){ try { const d = await idbOpen(); d.transaction('files', 'readwrite').objectStore('files').delete(id); } catch (e) {} }
+async function fileClear(){ try { const d = await idbOpen(); d.transaction('files', 'readwrite').objectStore('files').clear(); } catch (e) {} }
 
 const TYPES = ['Lecture Notes','Summary','Study Guide','Practice Questions','Past Exam','Solutions & Explanations'];
 const PERM_TYPES = ['Past Exam','Solutions & Explanations'];
@@ -861,7 +873,7 @@ function renderMaterial(app, id){
   const canReview = hasIt && !isOwner && !revs.some(r => r.userId === u.id);
 
   let action;
-  if (isOwner) action = `<a class="btn secondary block" href="#/me">This is your material – view dashboard</a>`;
+  if (isOwner) action = `<button class="btn block" id="dlBtn">⬇ Download your file</button><a class="btn secondary block" href="#/me" style="margin-top:8px">This is your material – view dashboard</a>`;
   else if (hasIt) action = `<button class="btn block" id="dlBtn">⬇ Download file</button><p class="hint" style="text-align:center">You own this material. It is also in <a href="#/library">My Library</a>.</p>`;
   else action = `<button class="btn block" id="buyBtn">${m.price === 0 ? 'Get it for free' : 'Buy now · ' + money(m.price)}</button>${m.price ? `<p class="hint" style="text-align:center;margin:8px 0 0">🛡️ ${REFUND_DAYS}-day money-back guarantee if it doesn't match the description</p>` : ''}`;
 
@@ -960,12 +972,13 @@ function loadPdfJs(){
   });
 }
 async function renderPdfPreview(m, unlocked){
-  let data = null;
+  let data = null, blob = null;
   try { data = localStorage.getItem(FILE_PREFIX + m.id); } catch (e) {}
-  if (!data && !m.fileUrl) return;
+  if (!data && m.file) blob = await fileGet(m.id);
+  if (!data && !blob && !m.fileUrl) { const box = $('#paperBox'); if (box && window._previewFallback) { box.classList.remove('pdf-loading'); box.innerHTML = window._previewFallback; } return; }
   try {
     const lib = await loadPdfJs();
-    const src = data ? {data: Uint8Array.from(atob(data.split(',')[1]), c => c.charCodeAt(0))} : {url: m.fileUrl};
+    const src = data ? {data: Uint8Array.from(atob(data.split(',')[1]), c => c.charCodeAt(0))} : blob ? {data: new Uint8Array(await blob.arrayBuffer())} : {url: m.fileUrl};
     const pdf = await lib.getDocument(src).promise;
     const page = await pdf.getPage(1);
     const vp = page.getViewport({scale: 1.5});
@@ -979,6 +992,7 @@ async function renderPdfPreview(m, unlocked){
       box.replaceWith(wrap);
     }
     const lbl = $('#pageCount'); if (lbl) lbl.textContent = '📄 PDF preview · ' + pdf.numPages + (pdf.numPages > 1 ? ' pages' : ' page');
+    if ((data || blob) && m.pages !== pdf.numPages) { m.pages = pdf.numPages; saveDB(); }
   } catch (e) { const box = $('#paperBox'); if (box && window._previewFallback) { box.classList.remove('pdf-loading'); box.innerHTML = window._previewFallback; } }
 }
 
@@ -1047,7 +1061,7 @@ function startPurchase(m){
           <div class="order-line"><span>Amount paid</span><span>${money(m.price)}</span></div>
           <div class="order-line"><span>Seller receives (${founding ? '100% – founding seller' : (100 - COMMISSION * 100) + '%'})</span><span>${money(m.price - commission)}</span></div>
           <div class="order-line"><span>UniNotes commission (${founding ? '0%' : COMMISSION * 100 + '%'})</span><span>${commission ? money(commission) : '0 ₺'}</span></div>
-          <p class="hint" style="margin:10px 0 0">🛡️ Money-back guarantee: if the material does not match its description, you can request a refund from My Library within ${REFUND_DAYS} days.</p>
+          <p class="hint" style="margin:10px 0 0">🛡️ Money-back guarantee: if the material does not match its description, you can request a refund from My Library within ${REFUND_DAYS} days (instant before download, reviewed by a moderator after download).</p>
           <div class="modal-actions"><button class="btn secondary" data-close>Close</button><a class="btn" href="#/library" data-close>Go to My Library</a></div>`);
       }, 1200);
     };
@@ -1130,6 +1144,12 @@ function downloadMaterial(m){
   const u = me();
   if (!(owns(u, m) || bought(u, m))) { toast('Please buy this material first.'); return; }
   let stored = null;
+  const p = db.purchases.find(x => x.buyerId === (u && u.id) && x.materialId === m.id && !x.refunded);
+  if (p && !p.downloaded) { p.downloaded = true; saveDB(); }
+  if (m.file && m.file.store === 'idb') {
+    fileGet(m.id).then(b => b ? triggerDownload(b, m.file.name) : toast('This file is only stored in the browser it was uploaded from.'));
+    return;
+  }
   if (m.file) { try { stored = localStorage.getItem(FILE_PREFIX + m.id); } catch (e) {} }
   if (!stored && m.fileUrl) {
     fetch(m.fileUrl).then(r => { if (!r.ok) throw 0; return r.blob(); })
@@ -1160,7 +1180,7 @@ function renderLibrary(app){
     ${mine.length ? `<div class="card">${mine.map(p => { const m = matById(p.materialId); if (!m) return '';
       return `<div class="lib-item"><div class="file-ic">PDF</div><div class="grow"><h4><a href="#/material/${m.id}">${esc(m.title)}</a></h4>
         <div class="hint" style="margin:0">${esc(m.code)} · ${esc(m.uni)} · bought ${fmtDate(p.date)} · ${money(p.price)}</div></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-dl="${m.id}">⬇ Download</button>${p.price && (Date.now() - new Date(p.date)) < REFUND_DAYS * 864e5 ? `<button class="btn secondary sm" data-refund="${p.id}">Request refund</button>` : ''}</div></div>`; }).join('')}</div>`
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-dl="${m.id}">⬇ Download</button>${p.refundRequested ? '<span class="badge warn">Refund under review</span>' : p.refundRejected ? '<span class="badge gray">Refund declined</span>' : p.price && (Date.now() - new Date(p.date)) < REFUND_DAYS * 864e5 ? `<button class="btn secondary sm" data-refund="${p.id}">Request refund</button>` : ''}</div></div>`; }).join('')}</div>`
       : emptyState('📚','Your library is empty','Materials you buy will appear here.','<a class="btn" href="#/browse">Browse materials</a>')}
     <div class="section-head" style="margin-top:32px"><div><h2>Saved for later</h2><p>Materials you marked with ♡.</p></div></div>
     ${(() => { const favs = (db.favorites || []).filter(f => f.userId === u.id).map(f => matById(f.materialId)).filter(m => m && visible(m)); return favs.length ? `<div class="grid">${favs.map(card).join('')}</div>` : '<p class="hint">Nothing saved yet. Use “♡ Save for later” on any material.</p>'; })()}
@@ -1172,13 +1192,19 @@ function renderLibrary(app){
       <form id="rfForm" novalidate><div id="rfErr"></div>
         <div class="field"><label>Reason</label><select name="reason"><option value="">Choose a reason…</option><option>The material does not match its description</option><option>The file is unreadable or incomplete</option><option>Wrong course or wrong content</option><option>Other</option></select></div>
         <div class="field"><label>Details</label><textarea name="note" maxlength="500" placeholder="Tell us briefly what was wrong"></textarea></div>
-        <p class="hint">Refunds are possible within ${REFUND_DAYS} days of purchase. After the refund, the material is removed from your library.</p>
+        <p class="hint">${p.downloaded ? `<b>You have already downloaded this file.</b> Your request will be checked by our moderation team, and the money is returned only if the material clearly does not match its description. Repeated refund requests after downloading can lead to the account being restricted.` : `You have not downloaded this file yet, so the refund is approved immediately and the material is removed from your library.`} Refunds are possible within ${REFUND_DAYS} days of purchase.</p>
         <div class="modal-actions"><button type="button" class="btn secondary" data-close>Cancel</button><button class="btn">Request refund</button></div></form>`);
     $('#rfForm').onsubmit = e => { e.preventDefault(); const f = e.target;
       const errs = []; if (!f.reason.value) errs.push('Please choose a reason.'); if (!f.note.value.trim()) errs.push('Please add a short explanation.');
       f.reason.classList.toggle('invalid', !f.reason.value); f.note.classList.toggle('invalid', !f.note.value.trim());
       if (errs.length) { $('#rfErr').innerHTML = `<div class="error">${errs.join('<br>')}</div>`; return; }
-      p.refunded = true; p.refundReason = f.reason.value;
+      p.refundReason = f.reason.value; p.refundNote = f.note.value.trim();
+      if (p.downloaded) {
+        p.refundRequested = true;
+        notify(u.id, `We received your refund request for "${m.title}". Because the file was downloaded, a moderator will review it within 48 hours.`);
+        saveDB(); closeModal(); toast('Refund request sent for review.'); route(); return;
+      }
+      p.refunded = true;
       notify(u.id, `Refund approved: ${money(p.price)} for "${m.title}" will be returned to your card within 3–5 business days.`);
       notify(m.sellerId, `A buyer requested a refund for "${m.title}" (${f.reason.value}). The sale was cancelled.`);
       saveDB(); closeModal(); toast('Refund approved.'); route(); };
@@ -1263,6 +1289,7 @@ function renderDashboard(app){
     $('#confirmDel').onclick = () => {
       db.materials = db.materials.filter(x => x.id !== m.id);
       try { localStorage.removeItem(FILE_PREFIX + m.id); } catch (e) {}
+      fileDel(m.id);
       saveDB(); closeModal(); toast('Material deleted.'); route();
     };
   });
@@ -1294,13 +1321,13 @@ function renderUpload(app, params){
       <div class="row3">
         <div class="field"><label>Academic year *</label><select name="year"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></div>
         <div class="field"><label>Semester *</label><select name="sem"><option>Fall</option><option>Spring</option><option>Summer</option></select></div>
-        <div class="field"><label>Term *</label><select name="term"><option>2025-2026</option><option>2024-2025</option><option>2023-2024</option></select></div>
+        <div class="field"><label>Term *</label><select name="term"><option>2026-2027</option><option>2025-2026</option><option>2024-2025</option><option>2023-2024</option><option>2022-2023</option><option>2021-2022</option></select></div>
       </div>
       <div class="field"><label>Description *</label><textarea name="desc" maxlength="800" placeholder="What does it cover? Which exam is it useful for?"></textarea></div>
       <div class="field"><label>Preview text</label><textarea name="preview" maxlength="1500" placeholder="Paste the first lines of your document – one line per row. Buyers see the first 3 lines for free."></textarea></div>
       <div class="row2">
         <div class="field"><label>Number of pages *</label><input type="number" name="pages" min="1" max="500" value="10"></div>
-        <div class="field"><label>PDF file</label><input type="file" name="file" accept="application/pdf,.pdf"><div class="hint">Demo limit: files up to 1.5 MB are stored in your browser.</div></div>
+        <div class="field"><label>PDF file</label><input type="file" name="file" accept="application/pdf,.pdf"><div class="hint">PDF up to 25 MB. Demo: the file is stored in this browser, so it is visible on this device only.</div></div>
       </div>
       <label class="check"><input type="checkbox" name="rights"> <span>I confirm that this is my <b>original work</b> or that I have the right to share and sell it.</span></label>
       <label class="check" id="permRow" style="display:none"><input type="checkbox" name="permitted"> <span>I confirm that the <b>instructor or department permits sharing</b> these past exam materials. Confidential or unauthorised exams are not allowed.</span></label>
@@ -1342,12 +1369,9 @@ function renderUpload(app, params){
     let fileNote = '';
     if (file) {
       if (file.size <= MAX_FILE_BYTES) {
-        try {
-          const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
-          localStorage.setItem(FILE_PREFIX + m.id, data);
-          m.file = {name:file.name, size:file.size};
-        } catch (err) { fileNote = ' (file could not be stored in the browser – a generated PDF will be used)'; }
-      } else fileNote = ' (file is larger than the demo limit – a generated PDF will be used)';
+        try { await fileSave(m.id, file); m.file = {name:file.name, size:file.size, store:'idb'}; }
+        catch (err) { fileNote = ' (the file could not be stored in this browser – a generated PDF will be used)'; }
+      } else fileNote = ' (the file is larger than 25 MB – a generated PDF will be used)';
     }
     db.materials.push(m);
     if (rq) { rq.status = 'fulfilled'; rq.materialId = m.id; notify(rq.userId, `Your request for ${rq.code} was answered: "${m.title}" is being reviewed and will be published soon.`); }
@@ -1582,6 +1606,21 @@ function renderRequests(app, params){
 function renderBusiness(app){
   app.innerHTML = `<div class="container page-title"><h1>Our business model</h1><p>How UniNotes creates value, reaches students and stays sustainable – based on our Business Model Canvas (SPARK – Group 20).</p></div>
   <div class="container" style="padding:20px 0 56px">
+    <div class="card" style="padding:26px;margin-bottom:20px">
+      <h2 style="margin-top:0">Business Model Canvas</h2>
+      <p class="hint" style="margin:0 0 16px">All nine blocks of the canvas prepared by SPARK – Group 20.</p>
+      <div class="bmc">
+        <div class="bmc-b bmc-kp"><h4>🤝 Key Partners</h4><ul><li>Payment service providers</li><li>Cloud &amp; storage providers</li><li>AI &amp; automation service providers</li><li>University student clubs &amp; societies</li><li>Student brand ambassadors</li><li>Legal &amp; academic integrity advisors</li></ul></div>
+        <div class="bmc-b bmc-ka"><h4>⚙️ Key Activities</h4><ul><li>Developing and maintaining the website</li><li>Managing uploads and organising study materials</li><li>Processing purchases and providing access to files</li><li>Reviewing reported content and copyright concerns</li><li>Promoting the platform and attracting users</li><li>Developing AI-powered study features</li></ul></div>
+        <div class="bmc-b bmc-kr"><h4>🧩 Key Resources</h4><ul><li>UniNotes website and database</li><li>Academic study materials uploaded by students</li><li>Student user community</li><li>Search, filtering and file management systems</li><li>AI tools and workflow automation integrations</li><li>Secure payment infrastructure</li></ul></div>
+        <div class="bmc-b bmc-vp"><h4>🎁 Value Propositions</h4><ul><li>Access to lecture notes, summaries, study guides, practice questions and permitted past exam papers</li><li>Easy search by university, department, course, academic year and semester</li><li>An opportunity for students to earn money by selling original study materials</li><li>A convenient platform for discovering relevant academic resources</li><li>Potential AI-powered summaries and practice questions</li></ul></div>
+        <div class="bmc-b bmc-cr"><h4>💬 Customer Relationships</h4><ul><li>Self-service registration and material search</li><li>User profiles and seller ratings</li><li>Customer support and feedback system</li><li>Upload notifications and purchase confirmations</li><li>Content reporting and review processes</li></ul></div>
+        <div class="bmc-b bmc-ch"><h4>📣 Channels</h4><ul><li>UniNotes website</li><li>Social media platforms</li><li>University student communities and clubs</li><li>Student ambassadors and word-of-mouth recommendations</li></ul></div>
+        <div class="bmc-b bmc-cs"><h4>🎓 Customer Segments</h4><ul><li>University students looking for course-specific materials</li><li>Students preparing for midterm and final examinations</li><li>Students who want to sell their original study notes</li><li>Students seeking affordable academic resources</li></ul></div>
+        <div class="bmc-b bmc-co"><h4>💸 Cost Structure</h4><ul><li>Website development and hosting costs</li><li>Domain and database expenses</li><li>Payment processing fees</li><li>AI API and automation costs</li><li>Marketing and promotion expenses</li><li>Maintenance, customer support and content moderation</li></ul></div>
+        <div class="bmc-b bmc-rs"><h4>💰 Revenue Streams</h4><ul><li>Commission on successful individual note sales (${COMMISSION * 100}%)</li><li>Potential premium subscriptions for additional features</li><li>Future AI-powered study tools as premium services</li></ul></div>
+      </div>
+    </div>
     <div class="card" style="padding:26px;margin-bottom:20px"><h2 style="margin-top:0">Market</h2>
       <p style="margin:0">Türkiye has <b>6.3 million students</b> in <b>208 higher-education institutions</b> (YÖK, Yükseköğretim İstatistikleri 2025–2026). UniNotes starts with undergraduate students in Istanbul and grows university by university, course by course.</p></div>
     <div class="card" style="padding:26px;margin-bottom:20px">
@@ -1762,18 +1801,22 @@ function renderModeration(app){
   const review = db.materials.filter(m => m.status === 'pending' || m.status === 'review');
   const tickets = (db.tickets || []).filter(t => t.status !== 'closed');
   const apps = db.applications || [];
+  const refunds = db.purchases.filter(p => p.refundRequested && !p.refunded);
   app.innerHTML = `<div class="container page-title"><h1>Moderation panel</h1><p>Review reported content, copyright complaints, new uploads and support requests.</p></div>
   <div class="container" style="padding:20px 0 56px">
     <div class="tiles">
       <div class="card tile"><span>Open reports</span><b>${openReports.length}</b></div>
       <div class="card tile"><span>Materials to review</span><b>${review.length}</b></div>
       <div class="card tile"><span>Support requests</span><b>${tickets.length}</b></div>
+      <div class="card tile"><span>Refund reviews</span><b>${refunds.length}</b></div>
       <div class="card tile"><span>Applications</span><b>${apps.length}</b></div>
     </div>
     <div class="mod-section"><div class="section-head"><h2>Reported content</h2></div>
     ${openReports.length ? `<div class="card table-card"><table><thead><tr><th>Material</th><th>Reason</th><th>Details</th><th>Date</th><th></th></tr></thead><tbody>${openReports.map(r => { const m = matById(r.materialId); return `<tr><td>${m ? `<a href="#/material/${m.id}">${esc(m.title)}</a>` : 'Deleted material'}</td><td>${esc(r.reason)}</td><td>${esc(r.note || '–')}</td><td>${fmtDate(r.date)}</td><td style="white-space:nowrap"><button class="btn secondary sm" data-keep="${r.id}">Keep</button> <button class="btn danger sm" data-remove="${r.id}">Remove</button></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="hint">No open reports. 🎉</p>'}</div>
     <div class="mod-section"><div class="section-head"><h2>Materials waiting for review</h2></div>
     ${review.length ? `<div class="card table-card"><table><thead><tr><th>Material</th><th>Seller</th><th>Status</th><th></th></tr></thead><tbody>${review.map(m => `<tr><td><a href="#/material/${m.id}">${esc(m.title)}</a></td><td>${esc(userById(m.sellerId).name)}</td><td>${m.status === 'pending' ? 'New upload' : 'Hidden after reports'}</td><td style="white-space:nowrap"><button class="btn sm" data-approve="${m.id}">Approve</button> <button class="btn danger sm" data-reject="${m.id}">Remove</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nothing to review.</p>'}</div>
+    <div class="mod-section"><div class="section-head"><h2>Refund requests after download</h2></div>
+    ${refunds.length ? `<div class="card table-card"><table><thead><tr><th>Material</th><th>Buyer</th><th>Reason</th><th>Details</th><th></th></tr></thead><tbody>${refunds.map(p => { const m = matById(p.materialId); return `<tr><td>${m ? `<a href="#/material/${m.id}">${esc(m.title)}</a>` : 'Deleted material'}</td><td>${esc(userById(p.buyerId).name)}</td><td>${esc(p.refundReason || '')}</td><td>${esc(p.refundNote || '–')}</td><td style="white-space:nowrap"><button class="btn sm" data-rf-ok="${p.id}">Approve</button> <button class="btn danger sm" data-rf-no="${p.id}">Decline</button></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="hint">No refund requests to review.</p>'}</div>
     <div class="mod-section"><div class="section-head"><h2>Support requests &amp; feedback</h2></div>
     ${tickets.length ? `<div class="card table-card"><table><thead><tr><th>Topic</th><th>From</th><th>Message</th><th>Date</th><th></th></tr></thead><tbody>${tickets.map(t => `<tr><td>${esc(t.topic)}</td><td>${esc(t.email)}</td><td>${esc(t.msg)}</td><td>${fmtDate(t.date)}</td><td><button class="btn secondary sm" data-close-t="${t.id}">Mark answered</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">No open requests.</p>'}</div>
     <div class="mod-section"><div class="section-head"><h2>Ambassador &amp; partner applications</h2></div>
@@ -1792,6 +1835,8 @@ function renderModeration(app){
   $$('[data-remove]').forEach(b => b.onclick = () => closeReport(b.dataset.remove, true));
   $$('[data-approve]').forEach(b => b.onclick = () => { const m = matById(b.dataset.approve); m.status = 'active'; notify(m.sellerId, `Good news! "${m.title}" was approved and is now visible to students.`); onPublished(m); saveDB(); toast('Material approved.'); route(); });
   $$('[data-reject]').forEach(b => b.onclick = () => { const m = matById(b.dataset.reject); m.status = 'removed'; notify(m.sellerId, `"${m.title}" was not approved because it does not meet the UniNotes rules.`); saveDB(); toast('Material removed.'); route(); });
+  $$('[data-rf-ok]').forEach(b => b.onclick = () => { const p = db.purchases.find(x => x.id === b.dataset.rfOk), m = matById(p.materialId); p.refunded = true; p.refundRequested = false; notify(p.buyerId, `Refund approved after review: ${money(p.price)} for "${m ? m.title : 'the material'}" will be returned to your card within 3–5 business days.`); if (m) notify(m.sellerId, `A refund for "${m.title}" was approved after review (${p.refundReason}). The sale was cancelled.`); saveDB(); toast('Refund approved.'); route(); });
+  $$('[data-rf-no]').forEach(b => b.onclick = () => { const p = db.purchases.find(x => x.id === b.dataset.rfNo), m = matById(p.materialId); p.refundRequested = false; p.refundRejected = true; notify(p.buyerId, `Your refund request for "${m ? m.title : 'the material'}" was declined: the material matches its description.`); saveDB(); toast('Refund declined.'); route(); });
   $$('[data-close-t]').forEach(b => b.onclick = () => { const t = db.tickets.find(x => x.id === b.dataset.closeT); t.status = 'closed'; saveDB(); toast('Marked as answered.'); route(); });
 }
 
@@ -1827,7 +1872,7 @@ $('#termsLink').onclick = () => openModal(`<h2>Terms of use (summary)</h2>
     <li>Past exam papers and solutions require permission from the instructor or department.</li>
     <li>Copyright holders can send a takedown request through Help &amp; support (topic: Copyright complaint); reported materials are reviewed by moderators.</li>
     <li><b>Founding seller program:</b> each seller's first ${FOUNDING_SALES} paid sales are commission-free.</li>
-    <li><b>Money-back guarantee:</b> buyers can request a refund within ${REFUND_DAYS} days if a material does not match its description.</li>
+    <li><b>Money-back guarantee:</b> buyers can request a refund within ${REFUND_DAYS} days if a material does not match its description. Before the file is downloaded the refund is instant; after download a moderator reviews the request, so the guarantee cannot be used to download materials for free.</li>
     <li>Purchased materials are for personal study use only and must not be redistributed.</li>
   </ul>
   <div class="modal-actions"><button class="btn" data-close>Close</button></div>`);
@@ -1854,6 +1899,7 @@ $('#resetLink').onclick = () => {
     <div class="modal-actions"><button class="btn secondary" data-close>Cancel</button><button class="btn danger" id="doReset">Reset</button></div>`);
   $('#doReset').onclick = () => {
     try { Object.keys(localStorage).filter(k => k.startsWith(FILE_PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    fileClear();
     db = seed(); saveDB(); closeModal(); toast('Demo data restored.'); go('#/');
   };
 };
